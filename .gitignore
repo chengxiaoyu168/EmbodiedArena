@@ -6,3 +6,5 @@ out/*.pkl
 out/run.log
 
 runs/
+
+.venv-testnet/

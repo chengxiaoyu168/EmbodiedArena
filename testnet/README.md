@@ -2,7 +2,9 @@
 
 [Network](https://embodiedarena-amr.two13-7887.chatgpt.site/network?lang=en) · [中文复算](https://embodiedarena-amr.two13-7887.chatgpt.site/network) · [Receipt](receipt.json)
 
-Read-only access to Bittensor testnet. The signed policy exchange runs locally over serialized Bittensor Synapses with a disposable in-memory key. No project NetUID, public Axon, on-chain weights or reward claims. The signature proves control of the example key only. The website checks simulation results. Use Python below to check the signature and canonical block hash.
+[测试网操作卡](DEPLOY.md) · Run `bash testnet/ea.sh demo` for a local two-process Axon/Dendrite exchange. For the optional registration workflow install bittensor-cli==9.23.2 in the same virtual environment. Only join and standby request interactive testnet node registrations. Use your own dedicated keys.
+
+The original example below uses read-only access to Bittensor testnet. The signed policy exchange runs locally over serialized Bittensor Synapses with a disposable in-memory key. No project NetUID, public Axon, on-chain weights or reward claims. The signature proves control of the example key only. The website checks simulation results. Use Python below to check the signature and canonical block hash.
 
 ## Reproduce
 
@@ -28,4 +30,4 @@ The first two scripts use the committed checkpoint offline. Each new demo signs 
 
 ## 测试子网后续步骤
 
-使用专用测试钱包申请测试 TAO。只公开 coldkey 的 SS58 收款地址。通过 BTCLI 查询实时创建成本，预留注册节点和交易所需的余额。核对所选网络是 test 后再由钱包持有人决定是否签名。不得使用主网资金。拿到项目 NetUID 后核对所有权，分别注册矿工与验证者，检查许可，再验证远程请求和权重回读。根网节点不计入本项目。当前代码没有发交易或写权重的入口。
+使用专用测试钱包申请测试 TAO。只公开 coldkey 的 SS58 收款地址。通过 BTCLI 查询实时创建成本，预留注册节点和交易所需的余额。核对所选网络是 test 后再由钱包持有人决定是否签名。不得使用主网资金。拿到项目 NetUID 后核对所有权，分别注册矿工与验证者，检查许可，再验证远程请求和权重回读。根网节点不计入本项目。基础示例只读。独立部署脚本的 join、standby 支持交互式注册节点，不写权重。
