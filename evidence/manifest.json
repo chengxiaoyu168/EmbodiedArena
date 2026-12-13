@@ -58,11 +58,12 @@
   "tests/test_arena.py": "4430a2e26b2b497bce85abb1de6f77582905fe6c39316fd0e8a537210a0c3c40",
   "tools/analyze.py": "dca090d34bebc9e4f3e6ff0b0269adcdecaf8506f7a7321afc67901f9b2eada8",
   "tools/check_evidence.py": "fce921a6a7097b14c61ea6bc410c3a1b4ab512b3f4ded645789ddd87782df637",
-  "tools/deck.mjs": "5c786056026ce46137a9784e3f9e6404d21adb7dbf1a0ca584071455911b7363",
+  "tools/deck.mjs": "5c6ba4d3617938492de5f1fc014ae603a065e5b16384fcf8091d41699b4bfb5b",
   "tools/films.py": "4cdcc20c2a1f4bfd9652da8ff04d180006565600c378c14825b8f12697c83df7",
-  "tools/make_ppt.py": "74534f9454beb8cc82ed45c4b5558b3832f9be74e7aa09f15f47d755b22ae7b4",
-  "tools/package.py": "1d29aa5aa1f8fac66934b1e96d1b59171e4129e6950becd98032d3233a2a9fb7",
-  "tools/rehearse.mjs": "e597dfa0d64dba9fe2b9e08f4d0ee19832edf93e29935ae065fa047b6c181c7c",
+  "tools/make_ppt.py": "70eb5623f08f6910b10c404c0472e4f322d060d73f3088e5ceb37839bb8ca1d9",
+  "tools/package.py": "12ce4f3d0d763860f8a57cba83efaa91292325d1a31c5651af480f1e4d33baad",
+  "tools/rehearse.mjs": "0a17c4eea455746512f08aa4e51dff14d3943b5b910c2d1440dca25b58e8ef57",
   "tools/reproduce.sh": "f3ffcb4a957b999fc0028959a887eb60515ae28dc5725a1faa5da362a4eacbdc",
-  "tools/validate.py": "76240749d4ba1a7f9c836ec8f7867291979a7136a27303fcf536d040508f15d6"
+  "tools/show.py": "871cedee7dab7bcb3f814d1874077a98075cb9d61ed1615bdd9e2c92d9e5d975",
+  "tools/validate.py": "54347082733437f0b3a25e8a115969a11d1dad9953697064a8ff6268584657d4"
 }

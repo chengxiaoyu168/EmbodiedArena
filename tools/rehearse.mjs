@@ -1,33 +1,23 @@
-// Timed cue rehearsal using the offline viewer's actual handlers, without browser/network.
-import fs from 'node:fs';
-import vm from 'node:vm';
-import {execFileSync} from 'node:child_process';
-import {setTimeout as wait} from 'node:timers/promises';
-const html=fs.readFileSync('evidence/report.html','utf8');
-const elements={},ctx={document:{getElementById:id=>elements[id]??={}}};
-vm.runInNewContext(html.match(/<script>([\s\S]+?)<\/script>/)[1],ctx);
-const cue=fs.readFileSync('docs/路演文案.md','utf8').split(/^## /m).slice(1,7).map(s=>s.split('\n\n')[1].trim())
-const budget=[10,25,35,40,40,30], speed=Number(process.argv[2]||245);
-let start=Date.now();
-for(let i=0;i<6;i++){
- const before=Date.now();
- const seconds=cue[i].length*60/speed+[0,5,2,5,3,1][i]
- if(i===1){
-  ctx.openTask(0)
-  execFileSync('.venv/bin/python',['-c',`import imageio.v2 as io
-r=io.get_reader('evidence/arena3d_crossing.mp4')
-assert sum(1 for _ in r)>60
-r.close()`])
- }
- if(i===3)for(const k of ['sybil_split','private_seeds','audit']){
-   elements.attack.value=k;elements.attack.onchange()
-   if(!elements.compare.innerHTML.includes('%'))throw Error(k)
- }
- if(i===4)for(let k=0;k<3;k++){
-   ctx.openTask(k)
-   if(!elements.view.innerHTML.includes(k===0?'释放':'退回'))throw Error('invalid decision')
- }
- console.log(i+1,seconds.toFixed(1),budget[i])
- await wait(Math.max(0,seconds*1000-(Date.now()-before)))
+// Deterministic rehearsal estimate. No claim about human speaking time.
+import fs from 'node:fs'
+import vm from 'node:vm'
+import assert from 'node:assert/strict'
+const read = f=>fs.readFileSync(f,'utf8')
+const html=read(fs.existsSync('Sprint01/arena.html')?'Sprint01/arena.html':'arena/arena.html')
+const src=html.slice(html.indexOf('const sprint ='),html.indexOf('})()',html.indexOf('const sprint ='))+4)
+const s=vm.runInNewContext(src+';sprint')
+const t=s.presets[0], {seed,witness}=s.challenge('crossing',t,1001)
+const results=[t,witness].map(p=>s.run('crossing',seed,p).result)
+assert.equal(seed,1002)
+assert.deepEqual(results,['collision','success'])
+const d=JSON.parse(read('localnet/receipt.json'))
+assert.deepEqual(d.actual,d.ids.map((id,i)=>[id,d.weights[i]]))
+assert.deepEqual(d.proofs.map(x=>x.result.trials.length),[24,24])
+console.log(seed,results,d.actual)
+const cues=read('docs/路演文案.md').split(/^## /m).slice(1,7).map(s=>s.trim().split(/\n\n/).slice(1).filter(p=>!p.startsWith('[')).join(''))
+for(const speed of process.argv[2]?[Number(process.argv[2])]:[230,245]){
+ const times=cues.map((p,i)=>p.length*60/speed+[2,1,2,17,15,1][i])
+ const seconds=times.reduce((a,b)=>a+b)
+ console.log({speed,seconds:seconds.toFixed(1),pageSeconds:times.map(v=>+v.toFixed(1))})
+ assert(seconds<=175 && times.every((n,i)=>n<=[15,20,25,55,45,15][i]))
 }
-console.log('elapsed', (Date.now()-start)/1000)

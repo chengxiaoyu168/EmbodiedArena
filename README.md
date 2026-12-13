@@ -1,5 +1,17 @@
 # EmbodiedArena · Warehouse robot policy evaluation
 
+**Proof of Intelligence · Build a Subnet · 王轲逸 / Keyi Wang**
+
+[参赛提案](docs/项目提案.md)　·　[交互原型](https://embodiedarena-amr.two13-7887.chatgpt.site/arena?task=crossing&lang=zh#arena)　·　[在线逐页查看 Deck](docs/Deck.md)　·　[路演 PDF](docs/EmbodiedArena.pdf)　·　[PowerPoint](docs/EmbodiedArena.pptx)
+
+仓储机器人在演示中送达一次，换个场景还能通过吗？EmbodiedArena 把集成商的验收条件变成公开挑战。策略矿工提交走法，红队矿工找出可避免的失败，验证者复算结果。企业验收和网络贡献分开核算。
+
+1. **验证难例**　在叉车竞技场点「重置」→「生成可解难例」→「播放见证解」，观察 1002 号场景从碰撞变为送达。
+2. **比较验收**　打开[三维回放](https://embodiedarena-amr.two13-7887.chatgpt.site/?lang=zh#arena)，先看叉车通道，再选料箱搬运。两位冠军分别触发模拟支付和退款。
+3. **核对权重**　查看[本地链验证](localnet/README.md)。两名策略矿工各跑相同的 24 道题，两笔权重回读一致。公共测试网只读，尚无公网奖励、实际订单或真机验收。
+
+[Offline presentation](EmbodiedArena-离线放映.html) · Download and open the HTML file locally to replay both demos.
+
 [本地权重演示 · Local runtime demo](localnet/README.md) · [离线复算](localnet/demo.html) · [双签与读回记录](localnet/receipt.json)
 
 [Network](https://embodiedarena-amr.two13-7887.chatgpt.site/network?lang=en) · [Testnet replay & verification](testnet/README.md) · Read-only testnet data and local signed replay. No public subnet registration or public weights.
@@ -34,7 +46,7 @@ To discuss a pilot, send a short anonymized description of one failure to wangzi
 
 **王轲逸　/　Proof of Intelligence　/　赛道一 Build a Subnet**
 
-仓库集成商发布作业条件，开发者交控制策略或带解法的失败场景，验证者复算后分配模拟奖励。通过 2D 和 3D 两道测试的冠军才触发模拟付款。当前为本地原型，未做实体设备验收、真实托管或链上提交。
+仓库集成商发布作业条件，开发者交控制策略或带解法的失败场景，验证者复算后分配模拟奖励。通过 2D 和 3D 两道测试的冠军才触发模拟付款。当前为仿真原型，未做实体设备验收、真实托管或公共链权重提交。
 
 [评委版提案](docs/项目提案.md) · [路演 PPT](docs/EmbodiedArena.pptx) · [离线演示](evidence/report.html) · [叉车回放](evidence/arena3d_crossing.mp4) · [实验报告](docs/实验报告.md)
 

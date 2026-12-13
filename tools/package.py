@@ -31,6 +31,29 @@ with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as archive:
         if path.suffix not in ('.pptx','.png','.mp4'):
             assert not re.search(r'/Users/[a-zA-Z0-9]|BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{30}',path.read_text()),path
         archive.write(path)
+    for asset in ['README.md','adapter.py','chain.py','checkpoint.json','receipt.json','replay.js','test_adapter.py','verify.cjs','nodes.py','test_nodes.py','connect.py','ea.sh','DEPLOY.md']:
+        archive.write(Path('testnet')/asset)
+    archive.write('docs/assets/cover.jpg')
+    archive.write('docs/EmbodiedArena.pdf')
+    archive.write('arena/engine.js','arena/engine.js')
+    for asset in ['localnet/README.md', 'localnet/local.mjs', 'localnet/evaluate.py', 'localnet/check.py', 'localnet/run.sh', 'localnet/package.json', 'localnet/package-lock.json', 'localnet/view.html', 'localnet/demo.html', 'localnet/receipt.json']:
+        archive.write(asset)
+    # Offline sprint and SDK. Never include the site backend, leads or outreach notes.
+    archive.write('docs/arena.jpg')
+    archive.write('EmbodiedArena-离线放映.html')
+    for frame in sorted(Path('docs/slides').glob('*.png')):
+        archive.write(frame)
+    for source in Path('arena').glob('*'):
+        if source.is_file() and source.name!='engine.js' and source.suffix in {'.js','.html','.py','.md','.sql'}:
+            archive.write(source)
+    archive.write('EmbodiedArena-preview.html')
+    archive.write('EmbodiedArena-preview.html','Sprint01/index.html')
+    archive.write('arena/arena.html','Sprint01/arena.html')
+    if Path('launch/dist/arena.html').exists():
+        for asset in ['index.html','arena.html','embodiedarena.py']:
+            archive.write(Path('launch/dist')/asset, 'Sprint01/'+asset)
+        for asset in ['README.md','testnet_status.py']:
+            archive.write(Path('launch/arena')/asset, 'Sprint01/'+asset)
 with zipfile.ZipFile(dest) as z:
     assert z.testzip() is None
     for f,h in json.loads(z.read('evidence/manifest.json')).items():
@@ -41,4 +64,4 @@ with zipfile.ZipFile(dest) as z:
                 if target.startswith(('https://','http://','#')):
                     continue
                 assert str((p.parent/target.split('#')[0]).resolve().relative_to(Path.cwd())) in z.namelist(),(p,target)
-print(len(paths),'files',dest.stat().st_size,'bytes')
+print(len(z.namelist()),'files',dest.stat().st_size,'bytes')

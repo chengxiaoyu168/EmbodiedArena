@@ -22,3 +22,4 @@ with tempfile.TemporaryDirectory() as d:
     subprocess.run([node,"--check",script],check=True)
     subprocess.run([node,script,tmp,skill,os.getenv("RUNTIME_PYTHON",str(deps/"python/bin/python3"))],cwd=root,check=True)
     copyfile(tmp/"out/deck.pptx",root/"docs/EmbodiedArena.pptx")
+    subprocess.run([os.getenv("RUNTIME_PYTHON",str(deps/"python/bin/python3")),root/"tools/show.py",tmp],cwd=root,check=True)
