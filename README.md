@@ -1,5 +1,7 @@
 # EmbodiedArena · Warehouse robot policy evaluation
 
+[Network](https://embodiedarena-amr.two13-7887.chatgpt.site/network?lang=en) · [Testnet replay & verification](testnet/README.md) · Read-only testnet data and local signed replay. No registered subnet or on-chain weights.
+
 [Arena](https://embodiedarena-amr.two13-7887.chatgpt.site/arena?lang=en) · [Public leaderboard](https://embodiedarena-amr.two13-7887.chatgpt.site/leaderboard?lang=en) · [Python SDK](arena/embodiedarena.py) · [开发者指南](arena/README.md)
 
 **Sprint 01** lets you tune a six-parameter controller, inspect a failure and a working alternative in 3D, and optionally publish your score. The server recomputes 24 planar simulations. Public submissions are separate from the historical MuJoCo benchmarks below. For offline use, open [arena.html](arena/arena.html) from a downloaded copy of this repository.

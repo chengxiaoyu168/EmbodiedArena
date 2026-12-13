@@ -20,6 +20,7 @@ function links(){
 }
 if(en){document.documentElement.lang='en';document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset.en)}
 $('lang').textContent=tr('EN','中文');$('lang').onclick=()=>location.href=url(path||'arena',task,theta,!en)
+$('networkLink').href=(online?'':'https://embodiedarena-amr.two13-7887.chatgpt.site')+'/network'+(en?'?lang=en':'')
 $('home').href=(online?'/':'index.html')+(en?'?lang=en':'');$('legacy').href=$('home').href+'#board'
 if(!online)$('sdk').href='embodiedarena.py'
 for(const id of ['arena','board','docs'])$(id).hidden=screenName!==id
