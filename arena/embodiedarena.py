@@ -1,6 +1,9 @@
 """EmbodiedArena Sprint 1 client. Python 3.9+, standard library only."""
 import argparse
 import json
+import ssl
+import sys
+from pathlib import Path
 from urllib.request import Request, urlopen
 
 BASE = "https://embodiedarena-amr.two13-7887.chatgpt.site"
@@ -12,7 +15,13 @@ def _call(route, task, data=None, page=0):
         raise ValueError(task)
     url = f"{BASE}/api/{route}?task={task}&page={int(page)}"
     body = None if data is None else json.dumps(data, allow_nan=False).encode()
-    with urlopen(Request(url, data=body, headers={"Content-Type": "application/json"}), timeout=20) as response:
+    ctx = ssl.create_default_context()
+    if sys.platform == "darwin" and Path("/etc/ssl/cert.pem").is_file():
+        ctx.load_verify_locations("/etc/ssl/cert.pem")
+    headers = {"User-Agent": "EmbodiedArena-SDK/1.0", "Accept": "application/json"}
+    if data is not None:
+        headers["Content-Type"] = "application/json"
+    with urlopen(Request(url, data=body, headers=headers), context=ctx, timeout=20) as response:
         return json.load(response)
 
 

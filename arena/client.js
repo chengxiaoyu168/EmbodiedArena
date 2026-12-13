@@ -1,4 +1,4 @@
-const $=id=>document.getElementById(id),q=new URLSearchParams(location.search),online=location.protocol.startsWith('http')
+const $=id=>document.getElementById(id),q=new URLSearchParams(location.search),online=location.protocol.startsWith('http')&&!location.pathname.endsWith('.html')
 const en=q.get('lang')==='en',tr=(a,b)=>en?b:a
 const path=online?location.pathname.slice(1).replace(/\/$/,''):q.get('view')
 const screenName=path==='leaderboard'?'board':path==='developers'?'docs':'arena'
@@ -164,16 +164,30 @@ function arena(){
  $('saveCase').onclick=()=>download('case-'+seed+'.json',JSON.stringify({version:'sprint1',task,theta,...example},null,2))
  $('consent').onchange=()=>{$('post').disabled=!$('consent').checked||!online}
  if(!online){$('consent').disabled=true;$('post').textContent=tr('离线模式仅支持试算','Offline mode · preview only')}
+ $('verify').hidden=!online
+ $('verify').onclick=async()=>{
+  const token=revision
+  $('verify').disabled=true;$('message').textContent=tr('复算中…','Scoring…')
+  try{
+   const r=await fetch('/api/evaluate?task='+task,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({theta})})
+   if(!r.ok)throw Error()
+   const data=await r.json()
+   if(token!==revision)return
+   const match=data.score===sprint.score(task,theta).score
+   $('message').textContent=tr('服务端得分 ','Server score ')+data.score+(match?tr(' · 与本地一致，未上榜',' · local match, unpublished'):tr(' · 与本地不一致，未上榜',' · local mismatch, unpublished'))
+  }catch{if(token===revision)$('message').textContent=tr('复算失败，请重试。','Server unavailable. Retry.')}
+  finally{$('verify').disabled=false}
+ }
  $('post').onclick=async()=>{
   if(!online||!$('consent').checked)return
-  const token=revision;$('post').disabled=true;$('consent').disabled=true;$('message').textContent=tr('复算中…','Scoring…')
+  const token=++revision;$('verify').disabled=true;$('post').disabled=true;$('consent').disabled=true;$('message').textContent=tr('复算中…','Scoring…')
   try{
    const r=await fetch('/api/submit?task='+task,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({theta,publish:true})})
    if(!r.ok)throw Error()
    const data=await r.json()
    $('message').textContent=(token===revision?'':tr('上一次策略 · ','Previous policy · '))+(data.inserted?tr('已收录','Published'):tr('已在榜','Already listed'))+' · #'+data.position+' · '+data.score+' · '+data.id
   }catch{$('message').textContent=tr('未确认提交。请刷新榜单或重试，相同参数自动去重。','Unconfirmed. Check the board or retry. Same policies are deduplicated.')}
-  finally{$('consent').disabled=false;$('consent').checked=false;$('post').disabled=true}
+  finally{$('verify').disabled=false;$('consent').disabled=false;$('consent').checked=false;$('post').disabled=true}
  }
  change()
  let last=performance.now()

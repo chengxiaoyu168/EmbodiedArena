@@ -41,7 +41,7 @@ input[type=checkbox]{accent-color:var(--lime)}.hidden,[hidden]{display:none!impo
 <section><div class="row"><h2 data-en="Controller">控制策略</h2><button id="reset" data-en="Reset">重置</button></div><div id="params"></div>
 <details><summary data-en="Import or export JSON">导入或导出策略 JSON</summary><input id="load" type="file" accept=".json,application/json"><button id="export" data-en="Save policy">导出策略</button><p id="error" role="alert"></p></details></section>
 <section><div class="row"><h2 data-en="Local test">本地试算</h2><small>24 RUNS</small></div><div class="stat between" id="stats"></div>
-<label><input type="checkbox" id="consent"> <span data-en="Publish these six parameters and the score anonymously.">同意匿名公开这六个参数和成绩</span></label>
+<button class="between" id="verify" data-en="Score on server without publishing">仅服务端复算，不上榜</button><br><label><input type="checkbox" id="consent"> <span data-en="Publish these six parameters and the score anonymously.">同意匿名公开这六个参数和成绩</span></label>
 <button id="post" disabled class="primary" data-en="Submit for server scoring">提交复算并参与排名</button>
 <p id="message" role="status"></p><a class="tiny lime" id="openBoard" data-en="Open leaderboard">查看公开榜单</a></section>
 </div></div>
