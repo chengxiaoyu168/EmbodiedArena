@@ -58,13 +58,13 @@ dialog button{background:#17221c;color:white}dialog button:hover{background:#374
 @media(max-width:480px){.hero article{min-height:590px}.hero{background-size:cover,auto 50%;background-position:center,86% bottom}.hero h1{font-size:38px}.metrics{grid-template-columns:repeat(2,1fr);row-gap:16px}.metrics div:nth-child(odd){border:0;padding-left:0}.metrics div:nth-child(even){padding-left:18px}.metrics div{flex-direction:row;align-items:center;gap:8px}.metrics strong{font-size:23px}#tabs button{font-size:13px}.brand{font-size:17px}.hero small{font-size:12px}.hero nav{gap:6px}.bar .controls button{padding:7px}.hero nav button,.hero nav a{font-size:14px}.hero article{padding-top:24px}html[lang=en] .hero article{min-height:660px}html[lang=en] .hero{background-size:cover,auto 46%}html[lang=en] #tabs{width:100%}html[lang=en] #tabs button{flex:1}}
 </style>
 <div class="bar"><header><a class="brand" href="#"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M0 25L12 4h7L7 25zm10 0L21 6l4 7-7 12zm11 0 5-9 4 9z"/></svg>EmbodiedArena</a>
-<nav><a href="#arena" data-en="Replay">仿真回放</a><a href="#board" data-en="Leaderboard">策略榜</a><a href="#method" data-en="Validation">验证机制</a><a href="#proposal" id="brief" data-en="Proposal">项目提案</a></nav>
+<nav><a class="accent" href="arena/arena.html">Arena</a><a href="#arena" data-en="Replay">仿真回放</a><a href="#board" data-en="Leaderboard">策略榜</a><a href="#method" data-en="Validation">验证机制</a><a href="#proposal" id="brief" data-en="Proposal">项目提案</a></nav>
 <div class="controls"><button id="lang">EN</button><a class="cta" href="#pilot" data-en="Pilot">申请试点</a></div></header></div>
 <section class="hero"><article>
 <small>AMR EVALUATION　 /　 MUJOCO</small>
 <h1><span data-en="Find failure modes">在机器人进仓前</span><br><span class="accent" data-en="before deployment">找出失效场景</span></h1>
 <p data-en="Compare warehouse navigation policies in simulation. Replay collisions and check which controllers qualify for field trials.">在叉车交会、料箱搬运与密集拣选中对比导航策略。回放碰撞过程，筛出值得上机测试的方案。</p>
-<nav><a class="cta" href="#arena" data-en="Explore replay">查看仿真回放</a><button id="read" data-en="Read proposal">阅读项目提案</button></nav></article>
+<nav><a class="cta" href="arena/arena.html" data-en="Enter Arena">进入竞技场</a><button id="read" data-en="Read proposal">阅读项目提案</button></nav></article>
 <aside data-en="AMR concept render">移动机器人概念图</aside></section>
 <main><div class="metrics"><div><strong>03</strong><span data-en="Scenarios">仓储工况</span></div><div><strong>13</strong><span data-en="Policies">候选策略</span></div><div><strong>06</strong><span data-en="Rounds">竞争轮次</span></div><div><strong>112</strong><span data-en="Searched cases">搜索组有效提交</span></div></div>
 <section id="arena"><div class="row"><div><small>SIMULATION REPLAY</small><h2 data-en="Three policies, one scene">同一场景，三种策略</h2></div><nav id="tabs"></nav></div>
@@ -227,6 +227,7 @@ function show(){
 }
 function translate(){
  document.documentElement.lang=en?'en':'zh-CN';document.querySelectorAll('[data-en]').forEach(x=>{x.dataset.zh??=x.textContent;x.textContent=en?x.dataset.en:x.dataset.zh})
+ document.querySelectorAll('a[href*="arena"]').forEach(a=>{if(a.href&&a.getAttribute('href').startsWith('arena/arena.html'))a.href='arena/arena.html'+(en?'?lang=en':'')})
  el('lang').textContent=en?'中文':'EN';
  el('privacy').textContent=hosted?t('仅用于需求回访。本站以随机浏览器编号统计访问和操作。请勿提供仓库原图、客户名称或密钥。保存回执编号可在下方撤回申请。','For follow-up only. A random browser ID counts visits and interactions. No confidential material. Keep your receipt to delete your request here.'):t('离线版仅在本页生成需求单，复制后发至上方邮箱或现场交给王轲逸。请勿填写敏感信息。','Offline mode. Copy and email the request or share in person. No sensitive information.');
  el('send').textContent=hosted?t('提交申请','Send request'):t('生成现场需求单','Prepare request');show()

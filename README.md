@@ -1,5 +1,9 @@
 # EmbodiedArena · Warehouse robot policy evaluation
 
+[Arena](https://embodiedarena-amr.two13-7887.chatgpt.site/arena?lang=en) · [Public leaderboard](https://embodiedarena-amr.two13-7887.chatgpt.site/leaderboard?lang=en) · [Python SDK](arena/embodiedarena.py) · [开发者指南](arena/README.md)
+
+**Sprint 01** lets you tune a six-parameter controller, inspect a failure and a working alternative in 3D, and optionally publish your score. The server recomputes 24 planar simulations. Public submissions are separate from the historical MuJoCo benchmarks below. For offline use, open [arena.html](arena/arena.html) from a downloaded copy of this repository.
+
 [Interactive demo](https://embodiedarena-amr.two13-7887.chatgpt.site/?src=github&lang=en) · [中文演示](https://embodiedarena-amr.two13-7887.chatgpt.site/?src=github) · [Pilot requests](https://embodiedarena-amr.two13-7887.chatgpt.site/?src=github&lang=en#pilot) · [Proposal (中文)](docs/项目提案.md)
 
 ![Warehouse AMR concept illustration](docs/arena.jpg)
