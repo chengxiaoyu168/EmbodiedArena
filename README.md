@@ -8,7 +8,8 @@
 
 1. **验证难例**　在叉车竞技场点「重置」→「生成可解难例」→「播放见证解」，观察 1002 号场景从碰撞变为送达。
 2. **比较验收**　打开[三维回放](https://embodiedarena-amr.two13-7887.chatgpt.site/?lang=zh#arena)，先看叉车通道，再选料箱搬运。两位冠军分别触发模拟支付和退款。
-3. **核对权重**　查看[本地链验证](localnet/README.md)。两名策略矿工各跑相同的 24 道题，两笔权重回读一致。公共测试网只读，尚无公网奖励、实际订单或真机验收。
+3. **核对奖励**　[下载离线放映](https://github.com/chengxiaoyu168/EmbodiedArena/raw/refs/heads/main/EmbodiedArena-离线放映.html)，用浏览器打开，在第 5 或第 8 页点「奖励看板」，切换「开启分组均分」。叉车种子 42 的六轮仿真中，五类攻击策略合计占策略矿工毛收益的比例从 34.6% 降至 13.4%。[原始记录](evidence/crossing-42.json)。
+4. **核对权重**　查看[本地链验证](localnet/README.md)。两名策略矿工各跑相同的 24 道题，两笔权重回读一致。公共测试网只读，尚无公网奖励、实际订单或真机验收。
 
 [Offline presentation](EmbodiedArena-离线放映.html) · Download and open the HTML file locally to replay both demos.
 
