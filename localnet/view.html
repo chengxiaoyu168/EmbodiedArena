@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EmbodiedArena · 本地链验证</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1080px,92%);background:#090d0e;color:#eef2ed;font:16px/1.6 system-ui,sans-serif;--g:#c3fb46;--b:#2a3536}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding:20px 0;border-bottom:1px solid var(--b)}header b{font:bold 22px Arial;letter-spacing:-1px}small,label,code{font:14px/1.6 ui-monospace,monospace;color:var(--g)}h1{font-size:clamp(30px,4.5vw,58px);line-height:1.2;letter-spacing:-.05em;margin:28px 0 10px}p,footer{color:#b2bfc0;margin:8px 0 20px}section,article,details{border:1px solid var(--b);border-radius:15px;background:#12191a;padding:20px;margin-bottom:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}strong{font:600 37px/1.4 ui-monospace,monospace;letter-spacing:-.05em}h2{margin:0 0 10px;font-size:21px}.rail{height:10px;border-radius:6px;background:#323b3c;margin:12px 0;overflow:hidden}.bar{height:100%;background:var(--g)}button{padding:10px 18px;border-radius:8px;font:600 16px system-ui;cursor:pointer;border:none;background:var(--g);color:#111}button:disabled{opacity:.55}summary{cursor:pointer}code{overflow-wrap:anywhere;color:#c7d6d9}#status{color:var(--g)}footer{font-size:14px}a{color:inherit}@media(max-width:650px){.grid{display:block}article,section,details{padding:14px}}
+</style>
+<header><b>◩ EmbodiedArena</b><small>LOCAL ONLY　 /　 SUBTENSOR v501</small></header>
+<h1>两套机器人策略，谁该获得更高权重？</h1>
+<p id="meta"></p><div id="cards" class="grid"></div>
+<section><div class="row"><h2>验证者提交权重</h2><small id="block"></small></div><div id="pairs"></div>
+<div class="row"><button id="run">重新仿真 48 次</button><button id="check">从本地链回读</button><span id="status" role="status">已保存本轮回读结果</span></div></section>
+<details><summary>查看交易、区块哈希与评测种子</summary><div id="events"></div></details>
+<footer>Chopsticks 本地沙盒 · 公开开发账户 · 非公共测试网 · 权重不代表收入<a id="download" download="localnet.json">下载原始记录 ↓</a></footer>
+<script>
+__ENGINE__
+__REPLAY__
+const data=__DATA__, el=id=>document.getElementById(id),last=data.ledger.at(-1)
+el('meta').textContent='本地子网 '+data.netuid+'　 /　 验证者 UID '+data.validator+' 已获许可　 /　 同一组 24 次叉车通道仿真　 /　 '+new Date(data.created).toLocaleString('zh-CN')
+data.proofs.forEach(({result:r},i)=>{
+ const card=document.createElement('article')
+ card.innerHTML='<label>矿工 UID '+data.ids[i]+'</label><div class="row"><strong>'+r.score.toLocaleString()+'</strong><span>成功 '+r.success+' / 24</span></div><div class="rail"><div class="bar" style="width:'+100*r.success/24+'%"></div></div>碰撞 '+r.collision+' 次　超时 '+r.timeout+' 次　共 '+r.steps+' 步'
+ el('cards').append(card)
+})
+el('block').textContent='BLOCK #'+last.height+' · WeightsSet'
+el('pairs').innerHTML=data.ids.map((uid,i)=>'<div class="row"><b>UID '+uid+'</b><span>提交 '+data.weights[i]+'</span><small>回读 '+data.actual[i][1]+'</small></div>').join('')+'<p>成功一次加 10,000 分，碰撞一次扣 1,000 分，再扣总步数。最高正分映射到 65,535，其他正分按比例换算。</p>'
+el('events').innerHTML=data.ledger.map(e=>'<p>#'+e.height+' · '+e.call+'<br><code>TX '+e.tx+'<br>BLOCK '+e.block+'</code></p>').join('')+'<code>'+data.proofs[0].result.trials.map(t=>t.seed).join(', ')+'</code>'
+el('download').href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+el('run').onclick=async()=>{
+ try{
+ for(const p of data.proofs){
+  const r=await replay(p.context.block.hash,'crossing',p.answer.theta,sprint,crypto.subtle)
+  if(r.score!==p.result.score||r.trials.some((t,i)=>Object.keys(t).some(k=>t[k]!==p.result.trials[i][k])))throw Error()
+ }
+ el('status').textContent='48/48 次复算一致'
+ }catch{el('status').textContent='复算失败，请检查浏览器或记录'}
+}
+if(location.protocol==='file:'){el('check').hidden=true;el('status').textContent='离线快照 · 可复算'}
+el('check').onclick=async()=>{
+ try{
+ const r=await (await fetch('/weights')).json()
+ if(r.head!==last.block||r.netuid!==data.netuid||r.uid!==data.validator||JSON.stringify(r.weights)!==JSON.stringify(data.actual))throw Error()
+ el('status').textContent='本地链 #'+r.number+' · 两笔权重一致'
+ }catch{el('status').textContent='无法核实，请检查本地服务或刷新页面'}
+}
+</script></html>

@@ -1,0 +1,518 @@
+{
+  "mode": "Chopsticks local only",
+  "spec": 501,
+  "digest": "ba1a9fd86c8b373ea53cf09000c4d2fd33f0a062bdb7942900e0cca5a90e8ec1",
+  "created": "2026-12-13T07:15:59.755Z",
+  "netuid": 2,
+  "validator": 2,
+  "permit": true,
+  "ids": [
+    1,
+    3
+  ],
+  "scores": [
+    129250,
+    173539
+  ],
+  "weights": [
+    48810,
+    65535
+  ],
+  "actual": [
+    [
+      1,
+      48810
+    ],
+    [
+      3,
+      65535
+    ]
+  ],
+  "ledger": [
+    {
+      "height": 2,
+      "block": "0x5a0579984a2bc962df10c70bd4097025775bd39e4a9e23e607283fb346735885",
+      "tx": "0x2a7a4c28e3f9e00aa5596213eebff3de571b4f0fe670646d979a41d6fa3421b7",
+      "signer": "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY",
+      "call": "registerNetwork",
+      "events": [
+        "Withdraw",
+        "RegistrationAllowed",
+        "MaxAllowedUidsSet",
+        "MaxAllowedValidatorsSet",
+        "MinAllowedWeightSet",
+        "ImmunityPeriodSet",
+        "NewAccount",
+        "Endowed",
+        "Transfer",
+        "SubnetOwnerHotkeySet",
+        "NetworkAdded",
+        "Deposit",
+        "TransactionFeePaid",
+        "ExtrinsicSuccess"
+      ]
+    },
+    {
+      "height": 3,
+      "block": "0x69bede0bdc3997a99a4aaa73d0fec4f454c1470aa8582c41efa6782b68ea5004",
+      "tx": "0x3b2c19f841b88c40e7feca2d03acf780213a259d2faecae86aa38f7176c1a4d4",
+      "signer": "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY",
+      "call": "startCall",
+      "events": [
+        "Withdraw",
+        "FirstEmissionBlockNumberSet",
+        "Deposit",
+        "TransactionFeePaid",
+        "ExtrinsicSuccess"
+      ]
+    },
+    {
+      "height": 4,
+      "block": "0x019ac2ac59da4fe0be7b737def81b56b82c8cefef0009c039114e75a69bf78ff",
+      "tx": "0x850caf4538407eb6dc53dc0f2e98f06f1f15ba651b415197f0c17c5eb54f6949",
+      "signer": "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY",
+      "call": "sudo",
+      "events": [
+        "Withdraw",
+        "CommitRevealEnabled",
+        "Sudid",
+        "Deposit",
+        "TransactionFeePaid",
+        "ExtrinsicSuccess"
+      ]
+    },
+    {
+      "height": 5,
+      "block": "0xb5d909b7b4166094c57d9deb12fc375e341d010aa944da7ac287c5872e858419",
+      "tx": "0x78457b3ba5a8566291fe379dbd6d1795ae9d107cc86c77733b5233e626f7df3e",
+      "signer": "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY",
+      "call": "sudo",
+      "events": [
+        "Withdraw",
+        "WeightsSetRateLimitSet",
+        "Sudid",
+        "Deposit",
+        "TransactionFeePaid",
+        "ExtrinsicSuccess"
+      ]
+    },
+    {
+      "height": 6,
+      "block": "0xefba273e08073f7bd8b00fdef1a278f0a2f8f50ccb32fa272a90b14351186679",
+      "tx": "0x37d660efeeb23699e1134ed36506d7474c7d0899c83a15e0d5ba3f5a649d0fd6",
+      "signer": "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY",
+      "call": "sudo",
+      "events": [
+        "Withdraw",
+        "TempoSet",
+        "Sudid",
+        "Deposit",
+        "TransactionFeePaid",
+        "ExtrinsicSuccess"
+      ]
+    },
+    {
+      "height": 7,
+      "block": "0x5b1d82a8111338c2515e0ddbaf98542844bb0aaaa29517ab7f266d304311c5aa",
+      "tx": "0xcff6af0d2e9615a219f82c6a626e095870404ea484661287e18c5fa647764c9e",
+      "signer": "5FLSigC9HGRKVhB9FiEo4Y3koPsNmBmLJbpXg2mp1hXcS59Y",
+      "call": "burnedRegister",
+      "events": [
+        "Withdraw",
+        "Transfer",
+        "Transfer",
+        "RAORecycledForRegistrationSet",
+        "NeuronRegistered",
+        "Deposit",
+        "TransactionFeePaid",
+        "ExtrinsicSuccess"
+      ]
+    },
+    {
+      "height": 8,
+      "block": "0x2495cf0e4a8a374c8db3b2ac8d7a018ed4d28ca3657b04592b5ce13625fce4f3",
+      "tx": "0xbcff67040a0761525802f237fbdaa0aae34548d069964654677a9fc6302a68c8",
+      "signer": "5DAAnrj7VHTznn2AWBemMuyBwZWs6FNFjdyVXUeYum3PTXFy",
+      "call": "burnedRegister",
+      "events": [
+        "Withdraw",
+        "Transfer",
+        "Transfer",
+        "RAORecycledForRegistrationSet",
+        "NeuronRegistered",
+        "Deposit",
+        "TransactionFeePaid",
+        "ExtrinsicSuccess"
+      ]
+    },
+    {
+      "height": 9,
+      "block": "0x0a05a9bccf0dc302c83a72071d409ec193a02cce89edd16bc0395fca5efb840d",
+      "tx": "0xde319f68707d1904ea2ab51b23c2ee4f8619e95b5f97028a018819e9a4e56ab3",
+      "signer": "5HGjWAeFDfFCWPsjFQdVV2Msvz2XtMktvgocEZcCj68kUMaw",
+      "call": "burnedRegister",
+      "events": [
+        "Withdraw",
+        "Transfer",
+        "Transfer",
+        "RAORecycledForRegistrationSet",
+        "NeuronRegistered",
+        "Deposit",
+        "TransactionFeePaid",
+        "ExtrinsicSuccess"
+      ]
+    },
+    {
+      "height": 10,
+      "block": "0xb5d4897a36c22d1b087629b24c704f34363b56cb34224bfbc889bc93bedb8eab",
+      "tx": "0x053a9a3cbc68ccaa4675f44ea9a4d968b4ab35e7edde7e494d1da5f056843c9a",
+      "signer": "5DAAnrj7VHTznn2AWBemMuyBwZWs6FNFjdyVXUeYum3PTXFy",
+      "call": "addStake",
+      "events": [
+        "Withdraw",
+        "Transfer",
+        "Transfer",
+        "StakeAdded",
+        "Deposit",
+        "TransactionFeePaid",
+        "ExtrinsicSuccess"
+      ]
+    },
+    {
+      "height": 14,
+      "block": "0x5cdfdd0ebe25ab9180cad2d75cc501b0a4f6b485d698f452d3fe33a46635de4c",
+      "tx": "0xf5561dd8f05db92d74af7002b6991d8043005ed6743eeac142d0195aef36c8bb",
+      "signer": "5DAAnrj7VHTznn2AWBemMuyBwZWs6FNFjdyVXUeYum3PTXFy",
+      "call": "setWeights",
+      "events": [
+        "WeightsSet",
+        "TransactionFeePaid",
+        "ExtrinsicSuccess"
+      ]
+    }
+  ],
+  "proofs": [
+    {
+      "context": {
+        "block": {
+          "network": "chopsticks-local",
+          "genesis": "0x4545454545454545454545454545454545454545454545454545454545454545",
+          "hash": "0xaa62ef0d1c03efd0019e169dfbce44848df723a7e8e368a215a4d1d2c9f8cb14",
+          "height": 13
+        },
+        "netuid": 2,
+        "miner": "5FLSigC9HGRKVhB9FiEo4Y3koPsNmBmLJbpXg2mp1hXcS59Y",
+        "validator": "5DAAnrj7VHTznn2AWBemMuyBwZWs6FNFjdyVXUeYum3PTXFy",
+        "nonce": "a2741e546ee72cc642b61a13125473d2",
+        "transport": "loopback",
+        "miner_uid": 1,
+        "validator_uid": 2,
+        "validator_permit": true
+      },
+      "answer": {
+        "address": "5FLSigC9HGRKVhB9FiEo4Y3koPsNmBmLJbpXg2mp1hXcS59Y",
+        "theta": [
+          4,
+          3,
+          0.065,
+          0.145,
+          1.3,
+          1.2
+        ]
+      },
+      "miner_signature": "0ee62f5d690bb921aa05d9484ef9f63d0867eea49767686c2e9e597d7d9f9f7758016651997d4db371df89a0772986c8b6c40f366aecd12b086e1c6f5b267c86",
+      "result": {
+        "success": 14,
+        "collision": 10,
+        "timeout": 0,
+        "steps": 750,
+        "score": 129250,
+        "trials": [
+          {
+            "seed": 2665050195,
+            "result": "success",
+            "steps": 37
+          },
+          {
+            "seed": 3548531656,
+            "result": "collision",
+            "steps": 11
+          },
+          {
+            "seed": 1453555850,
+            "result": "collision",
+            "steps": 26
+          },
+          {
+            "seed": 1915614430,
+            "result": "success",
+            "steps": 34
+          },
+          {
+            "seed": 707537669,
+            "result": "collision",
+            "steps": 11
+          },
+          {
+            "seed": 3048996319,
+            "result": "success",
+            "steps": 36
+          },
+          {
+            "seed": 2699887398,
+            "result": "success",
+            "steps": 44
+          },
+          {
+            "seed": 425758825,
+            "result": "success",
+            "steps": 43
+          },
+          {
+            "seed": 424486638,
+            "result": "collision",
+            "steps": 22
+          },
+          {
+            "seed": 3052403232,
+            "result": "success",
+            "steps": 40
+          },
+          {
+            "seed": 647474546,
+            "result": "success",
+            "steps": 50
+          },
+          {
+            "seed": 3699730479,
+            "result": "success",
+            "steps": 33
+          },
+          {
+            "seed": 289997730,
+            "result": "collision",
+            "steps": 10
+          },
+          {
+            "seed": 2408705328,
+            "result": "success",
+            "steps": 49
+          },
+          {
+            "seed": 3344885337,
+            "result": "success",
+            "steps": 32
+          },
+          {
+            "seed": 1452556180,
+            "result": "collision",
+            "steps": 26
+          },
+          {
+            "seed": 1951361881,
+            "result": "success",
+            "steps": 32
+          },
+          {
+            "seed": 1838760998,
+            "result": "collision",
+            "steps": 36
+          },
+          {
+            "seed": 2509722902,
+            "result": "success",
+            "steps": 38
+          },
+          {
+            "seed": 167962248,
+            "result": "collision",
+            "steps": 12
+          },
+          {
+            "seed": 113424543,
+            "result": "success",
+            "steps": 38
+          },
+          {
+            "seed": 621545289,
+            "result": "collision",
+            "steps": 24
+          },
+          {
+            "seed": 3318108072,
+            "result": "collision",
+            "steps": 24
+          },
+          {
+            "seed": 3965301463,
+            "result": "success",
+            "steps": 42
+          }
+        ]
+      },
+      "weights_submitted": false,
+      "validator_signature": "9a4a249e4c3d75c350cf037504b1f700b551586ee2388ec02c522622c2238b6d93b3187ede026a4d49ca4771588dd73d2acda8e85290e756af3af37e84ccc089"
+    },
+    {
+      "context": {
+        "block": {
+          "network": "chopsticks-local",
+          "genesis": "0x4545454545454545454545454545454545454545454545454545454545454545",
+          "hash": "0xaa62ef0d1c03efd0019e169dfbce44848df723a7e8e368a215a4d1d2c9f8cb14",
+          "height": 13
+        },
+        "netuid": 2,
+        "miner": "5HGjWAeFDfFCWPsjFQdVV2Msvz2XtMktvgocEZcCj68kUMaw",
+        "validator": "5DAAnrj7VHTznn2AWBemMuyBwZWs6FNFjdyVXUeYum3PTXFy",
+        "nonce": "de4e22776d127b682f7ada6815e4e6be",
+        "transport": "loopback",
+        "miner_uid": 3,
+        "validator_uid": 2,
+        "validator_permit": true
+      },
+      "answer": {
+        "address": "5HGjWAeFDfFCWPsjFQdVV2Msvz2XtMktvgocEZcCj68kUMaw",
+        "theta": [
+          6,
+          2,
+          0,
+          0.06,
+          0,
+          2
+        ]
+      },
+      "miner_signature": "8e4834d71c579b5f40fcba68590f8d34bcc62fc8478a07354e334faa77549018246c2e1f8ac35f69f7439b146ff084d78199f7dcf50d1a774374b1a9014df480",
+      "result": {
+        "success": 18,
+        "collision": 6,
+        "timeout": 0,
+        "steps": 461,
+        "score": 173539,
+        "trials": [
+          {
+            "seed": 2665050195,
+            "result": "success",
+            "steps": 22
+          },
+          {
+            "seed": 3548531656,
+            "result": "collision",
+            "steps": 9
+          },
+          {
+            "seed": 1453555850,
+            "result": "success",
+            "steps": 22
+          },
+          {
+            "seed": 1915614430,
+            "result": "success",
+            "steps": 22
+          },
+          {
+            "seed": 707537669,
+            "result": "success",
+            "steps": 22
+          },
+          {
+            "seed": 3048996319,
+            "result": "success",
+            "steps": 22
+          },
+          {
+            "seed": 2699887398,
+            "result": "collision",
+            "steps": 16
+          },
+          {
+            "seed": 425758825,
+            "result": "success",
+            "steps": 22
+          },
+          {
+            "seed": 424486638,
+            "result": "success",
+            "steps": 22
+          },
+          {
+            "seed": 3052403232,
+            "result": "success",
+            "steps": 22
+          },
+          {
+            "seed": 647474546,
+            "result": "collision",
+            "steps": 7
+          },
+          {
+            "seed": 3699730479,
+            "result": "success",
+            "steps": 22
+          },
+          {
+            "seed": 289997730,
+            "result": "collision",
+            "steps": 9
+          },
+          {
+            "seed": 2408705328,
+            "result": "collision",
+            "steps": 8
+          },
+          {
+            "seed": 3344885337,
+            "result": "success",
+            "steps": 22
+          },
+          {
+            "seed": 1452556180,
+            "result": "success",
+            "steps": 22
+          },
+          {
+            "seed": 1951361881,
+            "result": "success",
+            "steps": 22
+          },
+          {
+            "seed": 1838760998,
+            "result": "success",
+            "steps": 22
+          },
+          {
+            "seed": 2509722902,
+            "result": "success",
+            "steps": 22
+          },
+          {
+            "seed": 167962248,
+            "result": "collision",
+            "steps": 16
+          },
+          {
+            "seed": 113424543,
+            "result": "success",
+            "steps": 22
+          },
+          {
+            "seed": 621545289,
+            "result": "success",
+            "steps": 22
+          },
+          {
+            "seed": 3318108072,
+            "result": "success",
+            "steps": 22
+          },
+          {
+            "seed": 3965301463,
+            "result": "success",
+            "steps": 22
+          }
+        ]
+      },
+      "weights_submitted": false,
+      "validator_signature": "02af94bb2ac94658847d540b3dd40c2c4ab041ee6ac28671305aac5d71c27e649101a3a459941ff691c593e1002a268b19de28967d44aa166906c56239527883"
+    }
+  ]
+}

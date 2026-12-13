@@ -1,6 +1,8 @@
 # EmbodiedArena · Warehouse robot policy evaluation
 
-[Network](https://embodiedarena-amr.two13-7887.chatgpt.site/network?lang=en) · [Testnet replay & verification](testnet/README.md) · Read-only testnet data and local signed replay. No registered subnet or on-chain weights.
+[本地权重演示 · Local runtime demo](localnet/README.md) · [离线复算](localnet/demo.html) · [双签与读回记录](localnet/receipt.json)
+
+[Network](https://embodiedarena-amr.two13-7887.chatgpt.site/network?lang=en) · [Testnet replay & verification](testnet/README.md) · Read-only testnet data and local signed replay. No public subnet registration or public weights.
 
 [Arena](https://embodiedarena-amr.two13-7887.chatgpt.site/arena?lang=en) · [Public leaderboard](https://embodiedarena-amr.two13-7887.chatgpt.site/leaderboard?lang=en) · [Python SDK](arena/embodiedarena.py) · [开发者指南](arena/README.md)
 

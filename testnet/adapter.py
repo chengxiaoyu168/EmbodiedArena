@@ -24,27 +24,31 @@ def encode(data):
     return json.dumps(data, allow_nan=False, separators=(',', ':'), sort_keys=True)
 
 
-def challenge(block):
-    if block['network'] != 'test' or block['genesis'] != GENESIS:
+def challenge(block, *, local=False):
+    if local:
+        if block['network'] != 'chopsticks-local' or block['genesis'] != '0x' + '45'*32:
+            raise ValueError('Wrong dev chain')
+    elif block['network'] != 'test' or block['genesis'] != GENESIS:
         raise ValueError('Wrong network')
     return encode(dict(protocol='EA1', task='crossing', **{
         k: block[k] for k in ('genesis', 'height', 'hash')}))
 
 
 class Miner:
-    def __init__(self, key):
+    def __init__(self, key, theta=None):
+        self.theta = theta or [4, 3, .065, .145, 1.3, 1.2]
         self.key = key
 
     async def forward(self, synapse: Policy) -> Policy:
         synapse.answer = encode(dict(address=self.key.ss58_address,
-                                     theta=[4, 3, .065, .145, 1.3, 1.2]))
+                                     theta=self.theta))
         synapse.signature = self.key.sign((synapse.challenge + '\n' + synapse.answer).encode()).hex()
         return synapse
 
 
 class Validator:
-    def __init__(self, block, address):
-        self.expected = challenge(block)
+    def __init__(self, block, address, *, local=False):
+        self.expected = challenge(block, local=local)
         self.address = address
         self.used = False
 

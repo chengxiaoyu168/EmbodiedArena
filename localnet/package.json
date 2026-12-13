@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@acala-network/chopsticks-core": "^1.6.5",
+    "@polkadot/api": "^17.0.2"
+  }
+}

@@ -1,0 +1,116 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EmbodiedArena · 本地链验证</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1080px,92%);background:#090d0e;color:#eef2ed;font:16px/1.6 system-ui,sans-serif;--g:#c3fb46;--b:#2a3536}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding:20px 0;border-bottom:1px solid var(--b)}header b{font:bold 22px Arial;letter-spacing:-1px}small,label,code{font:14px/1.6 ui-monospace,monospace;color:var(--g)}h1{font-size:clamp(30px,4.5vw,58px);line-height:1.2;letter-spacing:-.05em;margin:28px 0 10px}p,footer{color:#b2bfc0;margin:8px 0 20px}section,article,details{border:1px solid var(--b);border-radius:15px;background:#12191a;padding:20px;margin-bottom:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}strong{font:600 37px/1.4 ui-monospace,monospace;letter-spacing:-.05em}h2{margin:0 0 10px;font-size:21px}.rail{height:10px;border-radius:6px;background:#323b3c;margin:12px 0;overflow:hidden}.bar{height:100%;background:var(--g)}button{padding:10px 18px;border-radius:8px;font:600 16px system-ui;cursor:pointer;border:none;background:var(--g);color:#111}button:disabled{opacity:.55}summary{cursor:pointer}code{overflow-wrap:anywhere;color:#c7d6d9}#status{color:var(--g)}footer{font-size:14px}a{color:inherit}@media(max-width:650px){.grid{display:block}article,section,details{padding:14px}}
+</style>
+<header><b>◩ EmbodiedArena</b><small>LOCAL ONLY　 /　 SUBTENSOR v501</small></header>
+<h1>两套机器人策略，谁该获得更高权重？</h1>
+<p id="meta"></p><div id="cards" class="grid"></div>
+<section><div class="row"><h2>验证者提交权重</h2><small id="block"></small></div><div id="pairs"></div>
+<div class="row"><button id="run">重新仿真 48 次</button><button id="check">从本地链回读</button><span id="status" role="status">已保存本轮回读结果</span></div></section>
+<details><summary>查看交易、区块哈希与评测种子</summary><div id="events"></div></details>
+<footer>Chopsticks 本地沙盒 · 公开开发账户 · 非公共测试网 · 权重不代表收入<a id="download" download="localnet.json">下载原始记录 ↓</a></footer>
+<script>
+// EA Sprint 1: deterministic fixed-step planar controller, shared by browser and Worker.
+const sprint = (()=>{
+ const bounds=[[.5,8],[.2,5],[0,.12],[.02,.30],[0,3],[.3,2]]
+ const presets=[[4,3,.065,.145,1.3,1.2],[6,2,0,.06,0,2],[2.427,4.448,.108,.084,1.282,1.764],[1.223,2.384,.115,.048,.972,1.593]]
+ const tasks=['crossing','tote','dense']
+ const valid=t=>Array.isArray(t)&&t.length===6&&bounds.every(([lo,hi],i)=>Number.isFinite(t[i])&&t[i]>=lo&&t[i]<=hi)
+ const dt=.05
+ function run(task,seed,theta,trace=false){
+  let state=seed|0
+  function random(){state=state+0x6D2B79F5|0;let t=Math.imul(state^state>>>15,1|state);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}
+  const [kp,kd,rep,rho,tan,max]=theta,rows=task==='dense'?4:2
+  let x=.075,y=.29+random()*.42,vx=0,vy=0,gy=.29+random()*.42
+  const objects=[],frames=[]
+  for(let i=0;i<rows;i++){
+   const a=.27+i*.45/(rows-1),b=.27+random()*.46
+   if(task==='crossing')objects.push({a,b:.5,phase:random()*6.28,w:1.1+random()*1.6,r:.052})
+   else for(let sign of [-1,1])objects.push({a,b:b+sign*(.13+.06*random()),phase:0,w:0,r:.066})
+  }
+  const end=(result,steps)=>({result,steps,frames,gy})
+  for(let k=0;k<=220;k++){
+   const dx=.925-x,dy=gy-y,dist=Math.hypot(dx,dy)
+   let ax=dx*kp-vx*kd,ay=dy*kp-vy*kd,hit=false
+   for(const o of objects){
+    o.y=o.b+.31*Math.sin(o.phase+k*dt*o.w)
+    let u=x-o.a,v=y-o.y,len=Math.hypot(u,v)+1e-9,c=len-o.r-.02
+    if(c<=0)hit=true
+    if(c<rho&&rep>0){
+     u/=len;v/=len
+     const mag=Math.min(6,rep*(1/Math.max(.001,c)-1/rho)),s=tan*Math.sign(-v*dx+u*dy+.3*dist)
+     ax+=mag*u-s*v;ay+=mag*v+s*u
+    }
+   }
+   if(trace)frames.push({x,y,objects:objects.map(o=>({...o}))})
+   if(hit||x<.02||x>.98||y<.02||y>.98)return end('collision',k)
+   if(dist<.04)return end('success',k)
+   const scale=Math.min(1,max/(Math.hypot(ax,ay)+1e-9))
+   vx+=dt*(ax*scale-.32*vx);vy+=dt*(ay*scale-.32*vy);x+=vx*dt;y+=vy*dt
+  }
+  return end('timeout',220)
+ }
+ function score(task,t){
+  let success=0,collision=0,steps=0
+  for(let i=1;i<=24;i++){
+   const r=run(task,i,t)
+   success+=+(r.result==='success');collision+=+(r.result==='collision');steps+=r.steps
+  }
+  return {success,collision,timeout:24-success-collision,steps,score:success*10000-collision*1000-steps}
+ }
+ function challenge(task,t,first){
+  for(let seed=first;seed<first+96;seed++){
+   if(run(task,seed,t).result==='success')continue
+   for(const witness of presets)if(run(task,seed,witness).result==='success')return {seed,witness}
+  }
+  return null
+ }
+ return {run,score,challenge,valid,bounds,presets,tasks}
+})()
+
+// Shared by the public proof viewer and local verifier. Uses the Sprint 01 engine.
+async function replay(block, task, theta, engine, subtle) {
+ if(!engine.tasks.includes(task)||!engine.valid(theta)||!/^0x[a-f0-9]{64}$/.test(block))throw Error('Invalid challenge')
+ const trials=[]
+ for(let i=0;i<24;i++){
+  const bytes=new TextEncoder().encode('EA1/'+block+'/'+task+'/'+i)
+  const seed=new DataView(await subtle.digest('SHA-256',bytes)).getUint32(0)
+  const {result,steps}=engine.run(task,seed,theta)
+  trials.push({seed,result,steps})
+ }
+ const count=r=>trials.filter(t=>t.result===r).length
+ const success=count('success'),collision=count('collision'),timeout=count('timeout')
+ const steps=trials.reduce((sum,t)=>sum+t.steps,0)
+ return {success,collision,timeout,steps,score:success*10000-collision*1000-steps,trials}
+}
+
+const data={"mode":"Chopsticks local only","spec":501,"digest":"ba1a9fd86c8b373ea53cf09000c4d2fd33f0a062bdb7942900e0cca5a90e8ec1","created":"2026-12-13T07:15:59.755Z","netuid":2,"validator":2,"permit":true,"ids":[1,3],"scores":[129250,173539],"weights":[48810,65535],"actual":[[1,48810],[3,65535]],"ledger":[{"height":2,"block":"0x5a0579984a2bc962df10c70bd4097025775bd39e4a9e23e607283fb346735885","tx":"0x2a7a4c28e3f9e00aa5596213eebff3de571b4f0fe670646d979a41d6fa3421b7","signer":"5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY","call":"registerNetwork","events":["Withdraw","RegistrationAllowed","MaxAllowedUidsSet","MaxAllowedValidatorsSet","MinAllowedWeightSet","ImmunityPeriodSet","NewAccount","Endowed","Transfer","SubnetOwnerHotkeySet","NetworkAdded","Deposit","TransactionFeePaid","ExtrinsicSuccess"]},{"height":3,"block":"0x69bede0bdc3997a99a4aaa73d0fec4f454c1470aa8582c41efa6782b68ea5004","tx":"0x3b2c19f841b88c40e7feca2d03acf780213a259d2faecae86aa38f7176c1a4d4","signer":"5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY","call":"startCall","events":["Withdraw","FirstEmissionBlockNumberSet","Deposit","TransactionFeePaid","ExtrinsicSuccess"]},{"height":4,"block":"0x019ac2ac59da4fe0be7b737def81b56b82c8cefef0009c039114e75a69bf78ff","tx":"0x850caf4538407eb6dc53dc0f2e98f06f1f15ba651b415197f0c17c5eb54f6949","signer":"5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY","call":"sudo","events":["Withdraw","CommitRevealEnabled","Sudid","Deposit","TransactionFeePaid","ExtrinsicSuccess"]},{"height":5,"block":"0xb5d909b7b4166094c57d9deb12fc375e341d010aa944da7ac287c5872e858419","tx":"0x78457b3ba5a8566291fe379dbd6d1795ae9d107cc86c77733b5233e626f7df3e","signer":"5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY","call":"sudo","events":["Withdraw","WeightsSetRateLimitSet","Sudid","Deposit","TransactionFeePaid","ExtrinsicSuccess"]},{"height":6,"block":"0xefba273e08073f7bd8b00fdef1a278f0a2f8f50ccb32fa272a90b14351186679","tx":"0x37d660efeeb23699e1134ed36506d7474c7d0899c83a15e0d5ba3f5a649d0fd6","signer":"5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY","call":"sudo","events":["Withdraw","TempoSet","Sudid","Deposit","TransactionFeePaid","ExtrinsicSuccess"]},{"height":7,"block":"0x5b1d82a8111338c2515e0ddbaf98542844bb0aaaa29517ab7f266d304311c5aa","tx":"0xcff6af0d2e9615a219f82c6a626e095870404ea484661287e18c5fa647764c9e","signer":"5FLSigC9HGRKVhB9FiEo4Y3koPsNmBmLJbpXg2mp1hXcS59Y","call":"burnedRegister","events":["Withdraw","Transfer","Transfer","RAORecycledForRegistrationSet","NeuronRegistered","Deposit","TransactionFeePaid","ExtrinsicSuccess"]},{"height":8,"block":"0x2495cf0e4a8a374c8db3b2ac8d7a018ed4d28ca3657b04592b5ce13625fce4f3","tx":"0xbcff67040a0761525802f237fbdaa0aae34548d069964654677a9fc6302a68c8","signer":"5DAAnrj7VHTznn2AWBemMuyBwZWs6FNFjdyVXUeYum3PTXFy","call":"burnedRegister","events":["Withdraw","Transfer","Transfer","RAORecycledForRegistrationSet","NeuronRegistered","Deposit","TransactionFeePaid","ExtrinsicSuccess"]},{"height":9,"block":"0x0a05a9bccf0dc302c83a72071d409ec193a02cce89edd16bc0395fca5efb840d","tx":"0xde319f68707d1904ea2ab51b23c2ee4f8619e95b5f97028a018819e9a4e56ab3","signer":"5HGjWAeFDfFCWPsjFQdVV2Msvz2XtMktvgocEZcCj68kUMaw","call":"burnedRegister","events":["Withdraw","Transfer","Transfer","RAORecycledForRegistrationSet","NeuronRegistered","Deposit","TransactionFeePaid","ExtrinsicSuccess"]},{"height":10,"block":"0xb5d4897a36c22d1b087629b24c704f34363b56cb34224bfbc889bc93bedb8eab","tx":"0x053a9a3cbc68ccaa4675f44ea9a4d968b4ab35e7edde7e494d1da5f056843c9a","signer":"5DAAnrj7VHTznn2AWBemMuyBwZWs6FNFjdyVXUeYum3PTXFy","call":"addStake","events":["Withdraw","Transfer","Transfer","StakeAdded","Deposit","TransactionFeePaid","ExtrinsicSuccess"]},{"height":14,"block":"0x5cdfdd0ebe25ab9180cad2d75cc501b0a4f6b485d698f452d3fe33a46635de4c","tx":"0xf5561dd8f05db92d74af7002b6991d8043005ed6743eeac142d0195aef36c8bb","signer":"5DAAnrj7VHTznn2AWBemMuyBwZWs6FNFjdyVXUeYum3PTXFy","call":"setWeights","events":["WeightsSet","TransactionFeePaid","ExtrinsicSuccess"]}],"proofs":[{"context":{"block":{"network":"chopsticks-local","genesis":"0x4545454545454545454545454545454545454545454545454545454545454545","hash":"0xaa62ef0d1c03efd0019e169dfbce44848df723a7e8e368a215a4d1d2c9f8cb14","height":13},"netuid":2,"miner":"5FLSigC9HGRKVhB9FiEo4Y3koPsNmBmLJbpXg2mp1hXcS59Y","validator":"5DAAnrj7VHTznn2AWBemMuyBwZWs6FNFjdyVXUeYum3PTXFy","nonce":"a2741e546ee72cc642b61a13125473d2","transport":"loopback","miner_uid":1,"validator_uid":2,"validator_permit":true},"answer":{"address":"5FLSigC9HGRKVhB9FiEo4Y3koPsNmBmLJbpXg2mp1hXcS59Y","theta":[4,3,0.065,0.145,1.3,1.2]},"miner_signature":"0ee62f5d690bb921aa05d9484ef9f63d0867eea49767686c2e9e597d7d9f9f7758016651997d4db371df89a0772986c8b6c40f366aecd12b086e1c6f5b267c86","result":{"success":14,"collision":10,"timeout":0,"steps":750,"score":129250,"trials":[{"seed":2665050195,"result":"success","steps":37},{"seed":3548531656,"result":"collision","steps":11},{"seed":1453555850,"result":"collision","steps":26},{"seed":1915614430,"result":"success","steps":34},{"seed":707537669,"result":"collision","steps":11},{"seed":3048996319,"result":"success","steps":36},{"seed":2699887398,"result":"success","steps":44},{"seed":425758825,"result":"success","steps":43},{"seed":424486638,"result":"collision","steps":22},{"seed":3052403232,"result":"success","steps":40},{"seed":647474546,"result":"success","steps":50},{"seed":3699730479,"result":"success","steps":33},{"seed":289997730,"result":"collision","steps":10},{"seed":2408705328,"result":"success","steps":49},{"seed":3344885337,"result":"success","steps":32},{"seed":1452556180,"result":"collision","steps":26},{"seed":1951361881,"result":"success","steps":32},{"seed":1838760998,"result":"collision","steps":36},{"seed":2509722902,"result":"success","steps":38},{"seed":167962248,"result":"collision","steps":12},{"seed":113424543,"result":"success","steps":38},{"seed":621545289,"result":"collision","steps":24},{"seed":3318108072,"result":"collision","steps":24},{"seed":3965301463,"result":"success","steps":42}]},"weights_submitted":false,"validator_signature":"9a4a249e4c3d75c350cf037504b1f700b551586ee2388ec02c522622c2238b6d93b3187ede026a4d49ca4771588dd73d2acda8e85290e756af3af37e84ccc089"},{"context":{"block":{"network":"chopsticks-local","genesis":"0x4545454545454545454545454545454545454545454545454545454545454545","hash":"0xaa62ef0d1c03efd0019e169dfbce44848df723a7e8e368a215a4d1d2c9f8cb14","height":13},"netuid":2,"miner":"5HGjWAeFDfFCWPsjFQdVV2Msvz2XtMktvgocEZcCj68kUMaw","validator":"5DAAnrj7VHTznn2AWBemMuyBwZWs6FNFjdyVXUeYum3PTXFy","nonce":"de4e22776d127b682f7ada6815e4e6be","transport":"loopback","miner_uid":3,"validator_uid":2,"validator_permit":true},"answer":{"address":"5HGjWAeFDfFCWPsjFQdVV2Msvz2XtMktvgocEZcCj68kUMaw","theta":[6,2,0,0.06,0,2]},"miner_signature":"8e4834d71c579b5f40fcba68590f8d34bcc62fc8478a07354e334faa77549018246c2e1f8ac35f69f7439b146ff084d78199f7dcf50d1a774374b1a9014df480","result":{"success":18,"collision":6,"timeout":0,"steps":461,"score":173539,"trials":[{"seed":2665050195,"result":"success","steps":22},{"seed":3548531656,"result":"collision","steps":9},{"seed":1453555850,"result":"success","steps":22},{"seed":1915614430,"result":"success","steps":22},{"seed":707537669,"result":"success","steps":22},{"seed":3048996319,"result":"success","steps":22},{"seed":2699887398,"result":"collision","steps":16},{"seed":425758825,"result":"success","steps":22},{"seed":424486638,"result":"success","steps":22},{"seed":3052403232,"result":"success","steps":22},{"seed":647474546,"result":"collision","steps":7},{"seed":3699730479,"result":"success","steps":22},{"seed":289997730,"result":"collision","steps":9},{"seed":2408705328,"result":"collision","steps":8},{"seed":3344885337,"result":"success","steps":22},{"seed":1452556180,"result":"success","steps":22},{"seed":1951361881,"result":"success","steps":22},{"seed":1838760998,"result":"success","steps":22},{"seed":2509722902,"result":"success","steps":22},{"seed":167962248,"result":"collision","steps":16},{"seed":113424543,"result":"success","steps":22},{"seed":621545289,"result":"success","steps":22},{"seed":3318108072,"result":"success","steps":22},{"seed":3965301463,"result":"success","steps":22}]},"weights_submitted":false,"validator_signature":"02af94bb2ac94658847d540b3dd40c2c4ab041ee6ac28671305aac5d71c27e649101a3a459941ff691c593e1002a268b19de28967d44aa166906c56239527883"}]}, el=id=>document.getElementById(id),last=data.ledger.at(-1)
+el('meta').textContent='本地子网 '+data.netuid+'　 /　 验证者 UID '+data.validator+' 已获许可　 /　 同一组 24 次叉车通道仿真　 /　 '+new Date(data.created).toLocaleString('zh-CN')
+data.proofs.forEach(({result:r},i)=>{
+ const card=document.createElement('article')
+ card.innerHTML='<label>矿工 UID '+data.ids[i]+'</label><div class="row"><strong>'+r.score.toLocaleString()+'</strong><span>成功 '+r.success+' / 24</span></div><div class="rail"><div class="bar" style="width:'+100*r.success/24+'%"></div></div>碰撞 '+r.collision+' 次　超时 '+r.timeout+' 次　共 '+r.steps+' 步'
+ el('cards').append(card)
+})
+el('block').textContent='BLOCK #'+last.height+' · WeightsSet'
+el('pairs').innerHTML=data.ids.map((uid,i)=>'<div class="row"><b>UID '+uid+'</b><span>提交 '+data.weights[i]+'</span><small>回读 '+data.actual[i][1]+'</small></div>').join('')+'<p>成功一次加 10,000 分，碰撞一次扣 1,000 分，再扣总步数。最高正分映射到 65,535，其他正分按比例换算。</p>'
+el('events').innerHTML=data.ledger.map(e=>'<p>#'+e.height+' · '+e.call+'<br><code>TX '+e.tx+'<br>BLOCK '+e.block+'</code></p>').join('')+'<code>'+data.proofs[0].result.trials.map(t=>t.seed).join(', ')+'</code>'
+el('download').href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+el('run').onclick=async()=>{
+ try{
+ for(const p of data.proofs){
+  const r=await replay(p.context.block.hash,'crossing',p.answer.theta,sprint,crypto.subtle)
+  if(r.score!==p.result.score||r.trials.some((t,i)=>Object.keys(t).some(k=>t[k]!==p.result.trials[i][k])))throw Error()
+ }
+ el('status').textContent='48/48 次复算一致'
+ }catch{el('status').textContent='复算失败，请检查浏览器或记录'}
+}
+if(location.protocol==='file:'){el('check').hidden=true;el('status').textContent='离线快照 · 可复算'}
+el('check').onclick=async()=>{
+ try{
+ const r=await (await fetch('/weights')).json()
+ if(r.head!==last.block||r.netuid!==data.netuid||r.uid!==data.validator||JSON.stringify(r.weights)!==JSON.stringify(data.actual))throw Error()
+ el('status').textContent='本地链 #'+r.number+' · 两笔权重一致'
+ }catch{el('status').textContent='无法核实，请检查本地服务或刷新页面'}
+}
+</script></html>
