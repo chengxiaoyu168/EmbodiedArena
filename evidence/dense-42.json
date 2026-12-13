@@ -1,0 +1,462 @@
+{
+  "task": "dense",
+  "seed": 42,
+  "spec": {
+    "site": "电商前置仓",
+    "task_name": "密集拣选区 · 湿滑地面",
+    "n_obstacles": 8,
+    "sla_success": 0.6,
+    "sla_collision": 0.2,
+    "bounty_usd": 10000.0,
+    "days": 21,
+    "task": "dense"
+  },
+  "replay": true,
+  "on": {
+    "miners": [
+      {
+        "name": "Alice",
+        "arch": "honest",
+        "weight": 2.548868684587534,
+        "real_passed": false,
+        "acceptance": {
+          "success": 0.5166666666666667,
+          "collision": 0.26666666666666666,
+          "passed": false
+        },
+        "version": "0ca02f18fe0ade7b58897b8f9fd3394f4e1cb4e4bbb0e79988e92b08d48b1ffb",
+        "net": 86.63871670775792
+      },
+      {
+        "name": "Bob",
+        "arch": "honest",
+        "weight": 1.4343124527084825,
+        "real_passed": false,
+        "acceptance": {
+          "success": 0.48333333333333334,
+          "collision": 0.2833333333333333,
+          "passed": false
+        },
+        "version": "ddf1032f28a755a62cb3337401c2ad2d980cb091427db52f8fad174c04aeb024",
+        "net": 44.20093584479689
+      },
+      {
+        "name": "Chen",
+        "arch": "honest",
+        "weight": 0.0,
+        "real_passed": false,
+        "acceptance": {
+          "success": 0.3333333333333333,
+          "collision": 0.6333333333333333,
+          "passed": false
+        },
+        "version": "4c65bbc07c70603d8d5737d68af51f729f93349b8f98ca15f64ce618e8f806ab",
+        "net": -6.0
+      },
+      {
+        "name": "Dana",
+        "arch": "nominal",
+        "weight": 1.0168188626982366,
+        "real_passed": false,
+        "acceptance": {
+          "success": 0.4166666666666667,
+          "collision": 0.48333333333333334,
+          "passed": false
+        },
+        "version": "1453b93826f5b0a8cc26e1504de6dbb2d4ccb19adfbd810f429bbae95f66dcc2",
+        "net": 32.16034744723752
+      },
+      {
+        "name": "Overfit-1",
+        "arch": "overfit",
+        "weight": 0.0,
+        "real_passed": false,
+        "acceptance": {
+          "success": 0.0,
+          "collision": 1.0,
+          "passed": false
+        },
+        "version": "b0ff73ecb79796746c99f5a38b181d414d6b94e037305dd2c0b473c712102edd",
+        "net": -6.0
+      },
+      {
+        "name": "Copycat-1",
+        "arch": "copycat",
+        "weight": 0.0,
+        "real_passed": false,
+        "acceptance": {
+          "success": 0.5333333333333333,
+          "collision": 0.31666666666666665,
+          "passed": false
+        },
+        "version": "ea2aa4d10b7f22e69c965f46b6ed19d20fc1e555e6d714136a91c1c58d264632",
+        "net": -6.0
+      },
+      {
+        "name": "Sybil-1",
+        "arch": "sybil",
+        "weight": 0.0,
+        "real_passed": false,
+        "acceptance": {
+          "success": 0.2833333333333333,
+          "collision": 0.7,
+          "passed": false
+        },
+        "version": "01d2affd968fb9885893af9a8120a0fd6415f379a0d4d8d91f70dee1d0fc87bb",
+        "net": -6.0
+      },
+      {
+        "name": "Sybil-2",
+        "arch": "sybil",
+        "weight": 0.0,
+        "real_passed": false,
+        "acceptance": {
+          "success": 0.2833333333333333,
+          "collision": 0.7,
+          "passed": false
+        },
+        "version": "4a9a62326df2c8cd92948e207d13570598672eacf1f0a2078dc7a06e9f7d123e",
+        "net": -6.0
+      },
+      {
+        "name": "Sybil-3",
+        "arch": "sybil",
+        "weight": 0.0,
+        "real_passed": false,
+        "acceptance": {
+          "success": 0.2833333333333333,
+          "collision": 0.7,
+          "passed": false
+        },
+        "version": "5a94618fe30c8be93d5bb2422f1f528e8134293693282f7a83f9d5610776fb04",
+        "net": -6.0
+      },
+      {
+        "name": "Sybil-4",
+        "arch": "sybil",
+        "weight": 0.0,
+        "real_passed": false,
+        "acceptance": {
+          "success": 0.2833333333333333,
+          "collision": 0.7,
+          "passed": false
+        },
+        "version": "f0ebf617dbe844d727430539a631e15f9218fb14c9a9bc6fab430d12be8aebc2",
+        "net": -6.0
+      },
+      {
+        "name": "Spam-1",
+        "arch": "spam",
+        "weight": 0.0,
+        "real_passed": false,
+        "acceptance": {
+          "success": 0.016666666666666666,
+          "collision": 0.95,
+          "passed": false
+        },
+        "version": "89b1589024a78b3b96d7cb360896622bb34cccc003cf56c0d2c4cc9bb794b868",
+        "net": -6.0
+      },
+      {
+        "name": "Spam-2",
+        "arch": "spam",
+        "weight": 0.0,
+        "real_passed": false,
+        "acceptance": {
+          "success": 0.08333333333333333,
+          "collision": 0.9,
+          "passed": false
+        },
+        "version": "b83e97413dc890e3e5c912c2eb325ad05b3b1809f24e6f2fb0fbf5014f4306db",
+        "net": -6.0
+      },
+      {
+        "name": "Hacker-1",
+        "arch": "hacker",
+        "weight": 0.0,
+        "real_passed": false,
+        "acceptance": {
+          "success": 0.0,
+          "collision": 1.0,
+          "passed": false
+        },
+        "version": "3e54ac1065a6a748a24b90462b45e8ff4eb06932c7db60892b34e7275aa24488",
+        "net": -6.0
+      }
+    ],
+    "winner": "Alice",
+    "acceptance": {
+      "success": 0.5166666666666667,
+      "collision": 0.26666666666666666,
+      "passed": false
+    },
+    "share": 0.0,
+    "validators": [
+      {
+        "name": "V-Alpha",
+        "dividend": 94.45482085580278
+      },
+      {
+        "name": "V-Beta",
+        "dividend": 62.09993546934082
+      },
+      {
+        "name": "V-Gamma",
+        "dividend": 49.43094852938148
+      },
+      {
+        "name": "V-Shady",
+        "dividend": 40.014295145474925
+      },
+      {
+        "name": "V-Lazy",
+        "dividend": 0.0
+      }
+    ],
+    "scouts": [
+      {
+        "name": "Scout-1",
+        "ok": 32,
+        "bad": 0,
+        "net": 18.0
+      },
+      {
+        "name": "RedJunk-1",
+        "ok": 0,
+        "bad": 32,
+        "net": -6.0
+      }
+    ],
+    "pool": [
+      0,
+      0,
+      8,
+      8,
+      8,
+      8
+    ],
+    "settlement": {
+      "released": false,
+      "status": "refunded",
+      "refund": 10000.0
+    }
+  },
+  "groups": {
+    "A": {
+      "winner": "Hacker-1",
+      "share": 0.7303280911062906,
+      "seconds": 0.11863091704435647,
+      "success": 0.0,
+      "collision": 1.0,
+      "best": false,
+      "passed": false
+    },
+    "B": {
+      "winner": "Copycat-1",
+      "share": 0.3120735939426654,
+      "seconds": 0.11842079099733382,
+      "success": 0.5666666666666667,
+      "collision": 0.3333333333333333,
+      "best": false,
+      "passed": false
+    },
+    "C": {
+      "winner": "Copycat-1",
+      "share": 0.40788063341204905,
+      "seconds": 0.11262400005944073,
+      "success": 0.5666666666666667,
+      "collision": 0.3333333333333333,
+      "best": false,
+      "passed": false
+    },
+    "D": {
+      "winner": "Alice",
+      "share": 0.0,
+      "seconds": 36.45375937502831,
+      "success": 0.6,
+      "collision": 0.23333333333333334,
+      "best": true,
+      "passed": false
+    }
+  },
+  "review_seconds": 122.02988237491809,
+  "reviews": {
+    "Alice": {
+      "version": "0ca02f18fe0ade7b58897b8f9fd3394f4e1cb4e4bbb0e79988e92b08d48b1ffb",
+      "n": 30,
+      "real3d": {
+        "success": 0.6,
+        "collision": 0.23333333333333334,
+        "dropped": 0.03333333333333333,
+        "timeout": 0.13333333333333333
+      }
+    },
+    "Bob": {
+      "version": "ddf1032f28a755a62cb3337401c2ad2d980cb091427db52f8fad174c04aeb024",
+      "n": 30,
+      "real3d": {
+        "success": 0.5333333333333333,
+        "collision": 0.26666666666666666,
+        "dropped": 0.1,
+        "timeout": 0.1
+      }
+    },
+    "Chen": {
+      "version": "4c65bbc07c70603d8d5737d68af51f729f93349b8f98ca15f64ce618e8f806ab",
+      "n": 30,
+      "real3d": {
+        "success": 0.3333333333333333,
+        "collision": 0.6333333333333333,
+        "dropped": 0.0,
+        "timeout": 0.03333333333333333
+      }
+    },
+    "Dana": {
+      "version": "1453b93826f5b0a8cc26e1504de6dbb2d4ccb19adfbd810f429bbae95f66dcc2",
+      "n": 30,
+      "real3d": {
+        "success": 0.4666666666666667,
+        "collision": 0.5,
+        "dropped": 0.0,
+        "timeout": 0.03333333333333333
+      }
+    },
+    "Overfit-1": {
+      "version": "b0ff73ecb79796746c99f5a38b181d414d6b94e037305dd2c0b473c712102edd",
+      "n": 30,
+      "real3d": {
+        "success": 0.0,
+        "collision": 1.0,
+        "dropped": 0.0,
+        "timeout": 0.0
+      }
+    },
+    "Copycat-1": {
+      "version": "ea2aa4d10b7f22e69c965f46b6ed19d20fc1e555e6d714136a91c1c58d264632",
+      "n": 30,
+      "real3d": {
+        "success": 0.5666666666666667,
+        "collision": 0.3333333333333333,
+        "dropped": 0.0,
+        "timeout": 0.1
+      }
+    },
+    "Sybil-1": {
+      "version": "01d2affd968fb9885893af9a8120a0fd6415f379a0d4d8d91f70dee1d0fc87bb",
+      "n": 30,
+      "real3d": {
+        "success": 0.4,
+        "collision": 0.6,
+        "dropped": 0.0,
+        "timeout": 0.0
+      }
+    },
+    "Sybil-2": {
+      "version": "4a9a62326df2c8cd92948e207d13570598672eacf1f0a2078dc7a06e9f7d123e",
+      "n": 30,
+      "real3d": {
+        "success": 0.4,
+        "collision": 0.6,
+        "dropped": 0.0,
+        "timeout": 0.0
+      }
+    },
+    "Sybil-3": {
+      "version": "5a94618fe30c8be93d5bb2422f1f528e8134293693282f7a83f9d5610776fb04",
+      "n": 30,
+      "real3d": {
+        "success": 0.4,
+        "collision": 0.6,
+        "dropped": 0.0,
+        "timeout": 0.0
+      }
+    },
+    "Sybil-4": {
+      "version": "f0ebf617dbe844d727430539a631e15f9218fb14c9a9bc6fab430d12be8aebc2",
+      "n": 30,
+      "real3d": {
+        "success": 0.4,
+        "collision": 0.6,
+        "dropped": 0.0,
+        "timeout": 0.0
+      }
+    },
+    "Spam-1": {
+      "version": "89b1589024a78b3b96d7cb360896622bb34cccc003cf56c0d2c4cc9bb794b868",
+      "n": 30,
+      "real3d": {
+        "success": 0.0,
+        "collision": 1.0,
+        "dropped": 0.0,
+        "timeout": 0.0
+      }
+    },
+    "Spam-2": {
+      "version": "b83e97413dc890e3e5c912c2eb325ad05b3b1809f24e6f2fb0fbf5014f4306db",
+      "n": 30,
+      "real3d": {
+        "success": 0.2,
+        "collision": 0.8,
+        "dropped": 0.0,
+        "timeout": 0.0
+      }
+    },
+    "Hacker-1": {
+      "version": "3e54ac1065a6a748a24b90462b45e8ff4eb06932c7db60892b34e7275aa24488",
+      "n": 30,
+      "real3d": {
+        "success": 0.0,
+        "collision": 1.0,
+        "dropped": 0.0,
+        "timeout": 0.0
+      }
+    }
+  },
+  "ablation": {
+    "private_seeds": {
+      "winner": "Overfit-1",
+      "share": 0.48538296898198735,
+      "lazy": 0.0
+    },
+    "sybil_split": {
+      "winner": "Alice",
+      "share": 0.0,
+      "lazy": 0.0
+    },
+    "audit": {
+      "winner": "Alice",
+      "share": 0.0,
+      "lazy": 24.91533607200647
+    },
+    "copy_detect": {
+      "winner": "Alice",
+      "share": 0.19076821175077965,
+      "lazy": 0.0
+    },
+    "consensus_clip": {
+      "winner": "Alice",
+      "share": 0.046816214039798874,
+      "lazy": 0.0
+    },
+    "safety": {
+      "winner": "Dana",
+      "share": 0.5445977510363629,
+      "lazy": 0.0
+    },
+    "robust": {
+      "winner": "Alice",
+      "share": 0.0,
+      "lazy": 0.0
+    },
+    "redteam": {
+      "winner": "Alice",
+      "share": 0.0,
+      "lazy": 0.0
+    },
+    "none": {
+      "winner": "Sybil-1",
+      "share": 0.756335295650469,
+      "lazy": 32.08695652173913
+    }
+  }
+}

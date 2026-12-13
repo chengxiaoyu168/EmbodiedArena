@@ -1,0 +1,137 @@
+[
+  {
+    "seed": 42,
+    "stake": 0.2,
+    "flagged": [
+      3
+    ],
+    "before": 1.4955828535631284,
+    "after": 0.0
+  },
+  {
+    "seed": 42,
+    "stake": 0.4,
+    "flagged": [
+      3
+    ],
+    "before": 4.706072994446025,
+    "after": 0.0
+  },
+  {
+    "seed": 42,
+    "stake": 0.6,
+    "flagged": [
+      3
+    ],
+    "before": 6.738090753360325,
+    "after": 0.0
+  },
+  {
+    "seed": 43,
+    "stake": 0.2,
+    "flagged": [
+      3
+    ],
+    "before": 1.5527553286159055,
+    "after": 0.0
+  },
+  {
+    "seed": 43,
+    "stake": 0.4,
+    "flagged": [
+      3
+    ],
+    "before": 6.343947016484453,
+    "after": 0.0
+  },
+  {
+    "seed": 43,
+    "stake": 0.6,
+    "flagged": [
+      3
+    ],
+    "before": 6.599786637859118,
+    "after": 0.0
+  },
+  {
+    "seed": 44,
+    "stake": 0.2,
+    "flagged": [
+      3
+    ],
+    "before": 2.1517972281432414,
+    "after": 0.0
+  },
+  {
+    "seed": 44,
+    "stake": 0.4,
+    "flagged": [
+      3
+    ],
+    "before": 5.305664219487625,
+    "after": 0.0
+  },
+  {
+    "seed": 44,
+    "stake": 0.6,
+    "flagged": [
+      3
+    ],
+    "before": 5.938097205721846,
+    "after": 0.0
+  },
+  {
+    "seed": 45,
+    "stake": 0.2,
+    "flagged": [
+      3
+    ],
+    "before": 0.5688365409479204,
+    "after": 0.0
+  },
+  {
+    "seed": 45,
+    "stake": 0.4,
+    "flagged": [
+      3
+    ],
+    "before": 2.461603870746842,
+    "after": 0.0
+  },
+  {
+    "seed": 45,
+    "stake": 0.6,
+    "flagged": [
+      3
+    ],
+    "before": 6.721573095160629,
+    "after": 0.0
+  },
+  {
+    "seed": 46,
+    "stake": 0.2,
+    "flagged": [
+      3
+    ],
+    "before": -0.9455564011165762,
+    "after": 0.0
+  },
+  {
+    "seed": 46,
+    "stake": 0.4,
+    "flagged": [
+      3
+    ],
+    "before": 1.1018471360853148,
+    "after": 0.0
+  },
+  {
+    "seed": 46,
+    "stake": 0.6,
+    "flagged": [
+      3
+    ],
+    "before": 7.7074590835520524,
+    "after": 0.0
+  }
+]

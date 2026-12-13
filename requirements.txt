@@ -1,0 +1,7 @@
+# 2D 子网经济仿真只需要 numpy（python3 run_demo.py --no3d）
+numpy>=2.0
+# MuJoCo 3D 高保真复核与视频渲染
+mujoco>=3.2
+pillow>=10.0
+imageio>=2.34
+imageio-ffmpeg>=0.5
