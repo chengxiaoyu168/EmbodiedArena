@@ -1,6 +1,6 @@
 # EmbodiedArena · Warehouse robot policy evaluation
 
-**[Bittensor Testnet · SN712](https://embodiedarena-amr.two13-7887.chatgpt.site/network)** · [注册凭证 / Registration snapshot](testnet/sn712.json) · Block 8,653,557 · [节点接入](testnet/DEPLOY.md)
+**[Bittensor Testnet · SN712](https://embodiedarena-amr.two13-7887.chatgpt.site/network)** · [注册凭证 / Registration snapshot](testnet/sn712.json) · Block 8,653,557 · 测试网排放已启动（区块 8,656,596） · [节点接入](testnet/DEPLOY.md)
 
 [SN712 节点联调记录](testnet/README.md) · 矿工 UID 1 和验证者 UID 2 已完成同机双签。24 次叉车仿真中 15 次送达、9 次碰撞，评分在链下完成。
 

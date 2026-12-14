@@ -12,7 +12,7 @@ At finalized testnet block **8,656,582**, miner UID 1 and validator UID 2 exchan
 | --- | --- | --- | --- | --- |
 | 15 | 9 | 0 | 722 | 140,278 |
 
-At block 8,656,586 the subnet was inactive, UID 2 had no validator permit and the weight row was empty. This test did not submit weights. The receipt is retained locally. Its SHA-256 digest is `8fc933dc1a32080b316e4745a3a75e251b8f9e5dac538346ad48d1961ff28d52`.
+Testnet emissions started at block **8,656,596**. At finalized block 8,656,597 the subnet was active. UID 0 held a validator permit, UID 2 did not, and UID 2 had no recorded weights. This test did not submit weights. The receipt is retained locally. Its SHA-256 digest is `8fc933dc1a32080b316e4745a3a75e251b8f9e5dac538346ad48d1961ff28d52`.
 
 ## Earlier standalone replay
 
