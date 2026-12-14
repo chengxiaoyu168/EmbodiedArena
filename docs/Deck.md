@@ -2,6 +2,8 @@
 
 王轲逸 · Build a Subnet　|　[PDF](EmbodiedArena.pdf) · [PowerPoint](EmbodiedArena.pptx) · [提案](项目提案.md) · [交互原型](https://embodiedarena-amr.two13-7887.chatgpt.site/arena?task=crossing&lang=zh#arena)
 
+**[测试网 SN712 已注册](https://embodiedarena-amr.two13-7887.chatgpt.site/network)** · [注册区块 8653557 与交易哈希](../testnet/sn712.json)。第 9 页展示本地沙盒权重，测试网权重另行核验。
+
 假如你经营一家仓库，机器人今天穿过叉车通道送到一次货，明天要跑一千趟，你敢签字让它上岗吗？
 
 第 4 页可重现一次能避免的碰撞，第 5 页可比较两张工单为何一张付款、一张退款。第 7 至 11 页附实验、权重回读与试点设计。

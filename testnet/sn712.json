@@ -1,0 +1,17 @@
+{
+  "extrinsicIndex": 6,
+  "name": "EmbodiedArena",
+  "netuid": 712,
+  "network": "test",
+  "registeredNodes": 1,
+  "registrationBlock": 8653557,
+  "registrationBlockHash": "0xce22c991a4f66ffcb6aa16b0d54b2484654d4f2dda7b206d34cd36f00491dc62",
+  "transaction": "0x4868c3ff8793e67f3091fa6d966c79f46326731cbd51775f39a4b0ba8937c698",
+  "verifiedAt": {
+    "checkedAt": "2026-12-14T04:31:45+00:00",
+    "genesis": "0x8f9cf856bf558a14440e75569c9e58594757048d7b3a84b5d25f6bd978263105",
+    "hash": "0xbcec74efb15130b48b53dc1691d5c9a5814968d46d57ea29f19284b6d4044150",
+    "height": 8656542,
+    "network": "test"
+  }
+}

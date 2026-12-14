@@ -49,7 +49,7 @@ input[type=checkbox]{accent-color:var(--lime)}.hidden,[hidden]{display:none!impo
 <section><div class="row"><div><h2 data-en="Public submissions">公开提交</h2><p id="feed" class="tiny"></p></div><div class="controls"><button id="refresh" data-en="Refresh">刷新</button><button id="csv" data-en="Export page">导出本页</button></div></div>
 <div class="scroll"><table id="entries"></table></div><div class="row between"><button id="prev" data-en="Previous">上一页</button><span id="page"></span><button id="next" data-en="Next">下一页</button></div></section>
 <section><h2 data-en="Reference policies">参考策略</h2><p class="tiny" data-en="Local examples scored on the same 24 seeds. They do not occupy public ranks.">在相同 24 个种子上试算的本地示例，不占公开名次。</p><div class="scroll"><table id="refs"></table></div></section>
-<section><h2 data-en="Network status">网络状态</h2><p data-en="One centralized scoring service. The board refreshes every 30 seconds. Read-only testnet access. No registered project subnet or on-chain weights.">当前由中心化服务复算，每 30 秒刷新榜单。可只读查看测试网。项目尚未注册子网或提交链上权重。</p></section>
+<section><h2 data-en="Network status">网络状态</h2><p data-en="One centralized scoring service. The board refreshes every 30 seconds. Testnet SN712 registered. This leaderboard runs off-chain.">当前由中心化服务复算，每 30 秒刷新榜单。测试网 SN712 已注册。榜单成绩在链下计算。</p></section>
 </div>
 <div id="docs" class="stack" hidden>
 <section><h2 data-en="Run an evaluation">运行评测</h2><p data-en="Python 3.9+ with no dependencies. By default, evaluation does not enter the public board. Only --publish publishes your policy.">Python 3.9 及以上，无第三方依赖。默认只返回成绩，只有加上 --publish 才会公开策略。</p><a class="cta lime" href="/sdk.py" id="sdk" download="embodiedarena.py" data-en="Download Python SDK">下载 Python SDK</a>

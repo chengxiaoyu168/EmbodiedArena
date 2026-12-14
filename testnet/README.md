@@ -4,7 +4,7 @@
 
 [测试网操作卡](DEPLOY.md) · Run `bash testnet/ea.sh demo` for a local two-process Axon/Dendrite exchange. For the optional registration workflow install bittensor-cli==9.23.2 in the same virtual environment. Only join and standby request interactive testnet node registrations. Use your own dedicated keys.
 
-The original example below uses read-only access to Bittensor testnet. The signed policy exchange runs locally over serialized Bittensor Synapses with a disposable in-memory key. No project NetUID, public Axon, on-chain weights or reward claims. The signature proves control of the example key only. The website checks simulation results. Use Python below to check the signature and canonical block hash.
+The original example below uses read-only access to Bittensor testnet. The signed policy exchange runs locally over serialized Bittensor Synapses with a disposable in-memory key. EmbodiedArena is registered on [testnet SN712](sn712.json). This replay does not publish an Axon, submit weights or claim rewards. The signature proves control of the example key only. The website checks simulation results. Use Python below to check the signature and canonical block hash.
 
 ## Reproduce
 

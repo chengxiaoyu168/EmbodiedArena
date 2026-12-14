@@ -1,5 +1,7 @@
 # EmbodiedArena · Warehouse robot policy evaluation
 
+**[Bittensor Testnet · SN712](https://embodiedarena-amr.two13-7887.chatgpt.site/network)** · [注册凭证 / Registration snapshot](testnet/sn712.json) · Block 8,653,557 · [节点接入](testnet/DEPLOY.md)
+
 **Proof of Intelligence · Build a Subnet · 王轲逸 / Keyi Wang**
 
 [参赛提案](docs/项目提案.md)　·　[交互原型](https://embodiedarena-amr.two13-7887.chatgpt.site/arena?task=crossing&lang=zh#arena)　·　[在线逐页查看 Deck](docs/Deck.md)　·　[路演 PDF](docs/EmbodiedArena.pdf)　·　[PowerPoint](docs/EmbodiedArena.pptx)
@@ -9,13 +11,13 @@
 1. **验证难例**　在叉车竞技场点「重置」→「生成可解难例」→「播放见证解」，观察 1002 号场景从碰撞变为送达。
 2. **比较验收**　打开[三维回放](https://embodiedarena-amr.two13-7887.chatgpt.site/?lang=zh#arena)，先看叉车通道，再选料箱搬运。两位冠军分别触发模拟支付和退款。
 3. **核对奖励**　[下载离线放映](https://github.com/chengxiaoyu168/EmbodiedArena/raw/refs/heads/main/EmbodiedArena-离线放映.html)，用浏览器打开，在第 5 或第 8 页点「奖励看板」，切换「开启分组均分」。叉车种子 42 的六轮仿真中，五类攻击策略合计占策略矿工毛收益的比例从 34.6% 降至 13.4%。[原始记录](evidence/crossing-42.json)。
-4. **核对权重**　查看[本地链验证](localnet/README.md)。两名策略矿工各跑相同的 24 道题，两笔权重回读一致。公共测试网只读，尚无公网奖励、实际订单或真机验收。
+4. **核对权重**　查看[本地链验证](localnet/README.md)。两名策略矿工各跑相同的 24 道题，两笔权重回读一致。测试网 SN712 已注册，网页评分仍在链下完成，尚无公网奖励、实际订单或真机验收。
 
 [Offline presentation](EmbodiedArena-离线放映.html) · Download and open the HTML file locally to replay both demos.
 
 [本地权重演示 · Local runtime demo](localnet/README.md) · [离线复算](localnet/demo.html) · [双签与读回记录](localnet/receipt.json)
 
-[Network](https://embodiedarena-amr.two13-7887.chatgpt.site/network?lang=en) · [Testnet replay & verification](testnet/README.md) · Read-only testnet data and local signed replay. No public subnet registration or public weights.
+[Network](https://embodiedarena-amr.two13-7887.chatgpt.site/network?lang=en) · [Testnet replay & verification](testnet/README.md) · Read-only testnet data and local signed replay. SN712 is registered on testnet. No testnet weight submission verified.
 
 [Arena](https://embodiedarena-amr.two13-7887.chatgpt.site/arena?lang=en) · [Public leaderboard](https://embodiedarena-amr.two13-7887.chatgpt.site/leaderboard?lang=en) · [Python SDK](arena/embodiedarena.py) · [开发者指南](arena/README.md)
 
@@ -27,7 +29,7 @@
 
 Compare 13 control policies across forklift crossings, tote transport and dense picking. Watch recorded MuJoCo runs, inspect delivery and collision rates, and adjust evaluation thresholds in the browser. The image above is a concept render. Simulation evidence is in [the experiment report](docs/实验报告.md).
 
-This repository contains the local prototype and reproducible experiments for a proposed Bittensor subnet. There is no live subnet, physical robot certification or real payment. The website backend and private pilot records are excluded.
+This repository contains the local prototype and reproducible experiments for Bittensor testnet SN712. No mainnet operation, physical robot certification or real payment. The website backend and private pilot records are excluded.
 
 ### Quick start
 
