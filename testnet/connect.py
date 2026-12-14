@@ -57,10 +57,14 @@ def public(name):
     return w.hotkey.ss58_address
 
 
-def binding(graph, subnet, address, roles):
+def binding(graph, subnet, address, roles, *, owner_mode=False):
     if int(graph.netuid) != subnet.netuid or subnet.owner_coldkey != address:
         raise ValueError('Subnet mismatch')
-    if len({subnet.owner_hotkey, roles['miner'], roles['validator']}) != 3:
+    if owner_mode:
+        if (subnet.netuid != 712 or int(subnet.network_registered_at) != 8653557
+                or roles['validator'] != subnet.owner_hotkey or roles['miner'] == roles['validator']):
+            raise ValueError('Invalid SN712 owner role')
+    elif len({subnet.owner_hotkey, roles['miner'], roles['validator']}) != 3:
         raise ValueError('Use three distinct hotkeys')
     data = dict(netuid=subnet.netuid, owner=address, owner_hotkey=subnet.owner_hotkey,
                 registered_at=int(subnet.network_registered_at), **roles)
@@ -74,6 +78,10 @@ def binding(graph, subnet, address, roles):
             if role == 'validator':
                 data['validator_permit'] = bool(graph.validator_permit[i])
         data[role+'_uid'] = uid
+    if owner_mode:
+        if data['validator_uid'] != 0 or data['miner_uid'] != 1:
+            raise ValueError('Expected SN712 UID 0 -> UID 1')
+        data['owner_mode'] = True
     return data
 
 
@@ -102,7 +110,7 @@ def audit(path):
             raise ValueError('Unconfirmed block')
         sub = discover(s, block, c['owner'], uid)
         graph = s.metagraph(uid, lite=True, block=b)
-        expected = binding(graph, sub, c['owner'], {r:c[r] for r in ROLES})
+        expected = binding(graph, sub, c['owner'], {r:c[r] for r in ROLES}, owner_mode=c.get('owner_mode') is True)
         if int(graph.block) != b or any(c[k] != v for k,v in expected.items()):
             raise ValueError('Historical metagraph mismatch')
         if any(expected[r+'_uid'] is None for r in ROLES):

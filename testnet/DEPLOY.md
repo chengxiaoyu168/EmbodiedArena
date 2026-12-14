@@ -38,3 +38,9 @@ bash testnet/ea.sh join
 2. `bash testnet/ea.sh weights` 只读查询当前 UID、许可、激活状态和权重，输出到 runs/weights-712.json。许可缺失时不提交。工具不会启动排放或质押。
 3. 仅在子网已激活、独立验证者有许可、仅有所有者与这两个角色、链允许单目标且最新 360 块内有正分双签回执时，才考虑 `bash testnet/ea.sh weights --submit`。此操作另需本人确认，只尝试一次，将唯一合格矿工归一化为 100%。只用于单矿工连通性验证，不能用于多矿工排名。
 4. 启用提交揭示时，提交成功不代表已生效。揭示后再次运行只读查询，核对验证者权重行的目标 UID 与值。未确认结果时保留 runs/weights-712.pending，不重复发送。
+
+### SN712 所有者验证模式
+
+`bash testnet/ea.sh weights --owner` 只读检查 UID 0，结果记录在 runs/owner-weights-712.json。仅当所有者热钥为 UID 0、矿工为 UID 1、子网身份及注册区块匹配、许可和限频检查通过时，才可追加 `--submit`。该模式使用所有者和矿工重新双签评分，独立验证者 UID 2 的历史回执不会被替换。正分时由操作者明确确认唯一矿工的 100% 权重。权重比例不等于代币支付比例。
+
+回执保存在 runs/owner-712-*.json。可用 `bash testnet/ea.sh audit 回执路径` 核验。提交后保留 owner-weights-712.pending 和结果文件，等待链上揭示后再次只读检查。切勿因为权重行暂时为空就重复提交。
