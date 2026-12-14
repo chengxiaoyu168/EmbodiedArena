@@ -29,8 +29,9 @@ case "$mode" in
         [[ -f "$file" ]] || exit 1
       fi
     done ;;
+  weights) exec "$py" testnet/weights712.py "$@" ;;
   audit) exec "$py" testnet/connect.py --audit "${1:?receipt path required}" ;;
-  status) exec "$py" testnet/connect.py "${@}" ;;
+  status) exec "$py" testnet/connect.py "$@" ;;
   watch) exec "$py" testnet/connect.py --watch "$@" ;;
   standby) exec "$py" testnet/connect.py --watch --run --register ;;
   join|run)
