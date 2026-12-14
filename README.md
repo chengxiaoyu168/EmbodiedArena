@@ -2,6 +2,8 @@
 
 **[Bittensor Testnet · SN712](https://embodiedarena-amr.two13-7887.chatgpt.site/network)** · [注册凭证 / Registration snapshot](testnet/sn712.json) · Block 8,653,557 · [节点接入](testnet/DEPLOY.md)
 
+[SN712 节点联调记录](testnet/README.md) · 矿工 UID 1 和验证者 UID 2 已完成同机双签。24 次叉车仿真中 15 次送达、9 次碰撞，评分在链下完成。
+
 **Proof of Intelligence · Build a Subnet · 王轲逸 / Keyi Wang**
 
 [参赛提案](docs/项目提案.md)　·　[交互原型](https://embodiedarena-amr.two13-7887.chatgpt.site/arena?task=crossing&lang=zh#arena)　·　[在线逐页查看 Deck](docs/Deck.md)　·　[路演 PDF](docs/EmbodiedArena.pdf)　·　[PowerPoint](docs/EmbodiedArena.pptx)
