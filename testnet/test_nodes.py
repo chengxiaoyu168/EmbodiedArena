@@ -18,6 +18,24 @@ class NodesTest(unittest.TestCase):
         self.roles = dict(miner='m', validator='v')
         self.block = json.loads((HERE/'checkpoint.json').read_text())
 
+    def test_unlock_once_before_serving(self):
+        from nodes import unlock_miner, ephemeral
+        class Locked:
+            count = 0
+            coldkeypub = ephemeral()
+            @property
+            def hotkey(self):
+                self.count += 1
+                if self.count > 1:
+                    raise AssertionError('Repeated password prompt')
+                return ephemeral()
+        source = Locked()
+        cached = unlock_miner(source)
+        sig = cached.hotkey.sign(b'challenge')
+        self.assertTrue(cached.hotkey.verify(b'challenge', sig))
+        self.assertEqual(source.count, 1)
+        self.assertIs(cached.coldkeypub, source.coldkeypub)
+
     def test_two_processes(self):
         data = roundtrip(self.block)
         verify_receipt(data)

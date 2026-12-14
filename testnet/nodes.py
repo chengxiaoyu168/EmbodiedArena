@@ -41,7 +41,16 @@ def request_text(context):
                        nonce=context['nonce']))
 
 
+def unlock_miner(wallet):
+    # Axon reads wallet.hotkey during request verification and response signing.
+    # Resolve the encrypted key once before the endpoint becomes reachable.
+    print('解锁矿工热钥 / Unlock miner hotkey', flush=True)
+    return SimpleNamespace(hotkey=wallet.hotkey, coldkeypub=wallet.coldkeypub)
+
+
 def serve(folder, wallet=None, dev=None):
+    if wallet is not None:
+        wallet = unlock_miner(wallet)
     context = json.loads((folder/'request.json').read_text())
     if dev:
         if dev not in ('Charlie','Eve') or context['block']['network'] != 'chopsticks-local':
@@ -90,7 +99,7 @@ async def validate(info, context, key):
         client = bt.Dendrite(wallet=key)
     async with client:
         reply = await client.forward(axons=info, synapse=Policy(challenge=judge.expected),
-                                     timeout=10, deserialize=False)
+                                     timeout=30, deserialize=False)
         if isinstance(reply, list):
             reply, = reply
         if not reply.is_success:

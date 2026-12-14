@@ -182,6 +182,7 @@ def main():
                     attempted[missing] = time.monotonic()
         time.sleep(15 if sub else 30)
     # No Subtensor connection or coldkey is passed to the two processes.
+    print('解锁验证者热钥 / Unlock validator hotkey', flush=True)
     receipt = roundtrip(block, data, wallet(ROLES['validator']).hotkey, ROLES['miner'], WALLET)
     dest = OUT/f"test-{selected}-{b}-{receipt['context']['nonce'][:8]}.json"
     atomic(dest, receipt)
